@@ -83,7 +83,7 @@ export function SubmissionForm({ goals, harnesses }: Props) {
     };
 
     try {
-      const response = await fetch("/api/submissions", {
+      const response = await fetch("/api/submit", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify(payload),
@@ -99,10 +99,7 @@ export function SubmissionForm({ goals, harnesses }: Props) {
         return;
       }
       setState("done");
-      setMessage(
-        body.message ??
-          "Received. Every submission is reviewed by a human before anything is published."
-      );
+      setMessage(body.message ?? "Received. Status: pending_review. A human reviews every submission before publication.");
       form.reset();
     } catch {
       setState("error");

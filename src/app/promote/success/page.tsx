@@ -4,9 +4,9 @@ export default function PromoteSuccessPage() {
   return (
     <section className="page-head">
       <div className="container">
-        <p className="page-eyebrow label-caps">Stripe Checkout complete</p>
-        <h1 className="page-title">Placement received</h1>
-        <p className="page-lead">Your payment was received. The placement will be checked before activation.</p>
+        <p className="page-eyebrow label-caps">Stripe return</p>
+        <h1 className="page-title">Payment submitted for verification</h1>
+        <p className="page-lead">Stripe has returned you to Zyvibe. We only activate a sponsor placement after a verified paid webhook and manual editorial/link review. Watch your receipt email for the final status.</p>
       </div>
     </section>
   );

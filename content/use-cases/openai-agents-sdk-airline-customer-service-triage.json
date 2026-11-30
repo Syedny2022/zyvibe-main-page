@@ -1,0 +1,41 @@
+{
+  "slug": "openai-agents-sdk-airline-customer-service-triage",
+  "title": "Airline Customer-Service Triage with FAQ and Seat-Change Handoffs",
+  "oneLiner": "An OpenAI Agents SDK example routes airline customer questions to a keyword-based FAQ agent and seat-change requests to a booking agent that updates example conversation context.",
+  "goal": "workflow-orchestration",
+  "agent": "openai-agents-sdk",
+  "agentName": "OpenAI Agents SDK",
+  "harness": "python-sdk",
+  "role": "Airline customer-service triage assistant",
+  "evidence": "Documented",
+  "evidenceDetail": "OpenAI's SDK example code documents the agents, handoffs, tools, and conversation loop for this sample workflow; it is provider documentation, not independent validation.",
+  "addedOn": "2026-11-30",
+  "order": 52,
+  "whatItDoes": [
+    "A triage agent can hand off to an FAQ agent or a seat-booking agent; the specialist agents can hand back to triage.",
+    "The FAQ tool uses keyword matching and fixed sample answers for baggage, seating, and Wi-Fi questions, and returns an unknown-answer response otherwise.",
+    "The seat-booking routine asks for a confirmation number and desired seat, then calls a tool that updates those values in the example's context; a handoff hook sets a flight number.",
+    "The async conversation loop carries forward input history and context, runs the current agent with tracing, and prints messages, tool events, and handoffs."
+  ],
+  "requirements": [
+    "A Python runtime for the asynchronous example, the OpenAI Agents SDK and Pydantic imports used in the file, and the repository-local examples.auto_mode helpers it imports."
+  ],
+  "steps": [
+    "Create a typed airline context with passenger, confirmation, seat, and flight fields.",
+    "Define the FAQ lookup and seat-update tools, plus a handoff hook that assigns a sample flight number.",
+    "Configure FAQ and seat-booking agents with their respective routines, and a triage agent with handoffs to both specialists.",
+    "Run the async loop from the triage agent, preserve context and conversation input between turns, and display the run events."
+  ],
+  "configSnippet": "triage_agent = Agent[AirlineAgentContext](\n    name=\"Triage Agent\",\n    handoffs=[\n        handoff(agent=faq_agent, tool_name_override=\"transfer_to_faq_agent\"),\n        handoff(\n            agent=seat_booking_agent,\n            on_handoff=on_seat_booking_handoff,\n            tool_name_override=\"transfer_to_seat_booking_agent\",\n        ),\n    ],\n)",
+  "configLabel": "Illustrative excerpt from the source example",
+  "limitations": [
+    "The FAQ tool is a hard-coded keyword matcher with fixed sample responses, not a general FAQ retrieval system.",
+    "The seat tool updates example in-memory context, and the handoff hook assigns a random sample flight number; the source does not show integration with or verification against an airline booking service."
+  ],
+  "source": {
+    "title": "Customer service example — OpenAI Agents SDK (examples/customer_service/main.py)",
+    "url": "https://github.com/openai/openai-agents-python/blob/main/examples/customer_service/main.py",
+    "platform": "OpenAI Agents SDK GitHub repository",
+    "checkedOn": "2026-11-30"
+  }
+}

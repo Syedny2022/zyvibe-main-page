@@ -1,0 +1,43 @@
+{
+  "slug": "together-cookbook-pdf-to-podcast-serial-agent-workflow",
+  "title": "Turn a Research PDF into a Two-Speaker Podcast",
+  "oneLiner": "A Python notebook extracts text from a PDF, uses three sequential Kimi-K3 calls to produce research notes, an outline, and a structured host/guest script, then synthesizes dialogue lines and assembles a WAV podcast.",
+  "goal": "workflow-orchestration",
+  "agent": "together-cookbook-serial-chain",
+  "agentName": "Together Cookbook serial-chain example",
+  "harness": "python-sdk",
+  "role": "Researchers & analysts",
+  "evidence": "Documented",
+  "evidenceDetail": "Documented: the notebook provides Python code for PDF text extraction with pypdf, three sequential LLM calls (extract details, create an outline, generate a structured host/guest dialogue), and line-by-line speech generation followed by PCM-to-WAV conversion with FFmpeg. Its worked input is an arXiv PDF about Mixture-of-Agents. This is a cookbook implementation example, not an independent reproduction or performance evaluation.",
+  "addedOn": "2026-11-30",
+  "order": 50,
+  "whatItDoes": [
+    "Extracts text from a supplied PDF.",
+    "Creates source notes and a podcast outline in consecutive LLM calls.",
+    "Generates a JSON dialogue with host and guest turns.",
+    "Synthesizes each dialogue line with a selected voice, appends raw audio, and converts the result to WAV."
+  ],
+  "requirements": [
+    "Python notebook environment.",
+    "A Together API key supplied through TOGETHER_API_KEY.",
+    "The notebook installs pydantic, together, pypdf, ffmpeg-python, and cartesia; it also lists ffmpeg and Linux audio development packages (libasound2-dev, portaudio19-dev, libportaudio2, libportaudiocpp0)."
+  ],
+  "steps": [
+    "Provide a PDF; the example downloads arXiv paper 2406.04692 and names it MoA.pdf.",
+    "Extract page text using pypdf's PdfReader.",
+    "Call moonshotai/Kimi-K3 sequentially to extract useful details, draft an outline, and produce a structured host/guest dialogue.",
+    "Send each dialogue line to the Together audio generations endpoint using cartesia/sonic, assigning a voice according to the speaker.",
+    "Append the returned raw PCM audio and use FFmpeg to convert podcast.pcm into podcast.wav."
+  ],
+  "configSnippet": "TOGETHER_API_KEY = os.getenv(\"TOGETHER_API_KEY\", \"--Your API Key--\")\nclient = Together(api_key=TOGETHER_API_KEY)\n# LLM stages use model='moonshotai/Kimi-K3'\n# Audio request settings shown in the notebook:\n{\"model\": \"cartesia/sonic\", \"response_format\": \"raw\", \"response_encoding\": \"pcm_f32le\", \"sample_rate\": 44100, \"stream\": False}",
+  "configLabel": "Notebook API and model settings (excerpt)",
+  "limitations": [
+    "The notebook's PDF extraction code sets a text-length limit and provides conflicting guidance about the recommended maximum length; it demonstrates one workflow and does not report independent quality or performance measurements."
+  ],
+  "source": {
+    "title": "Serial Chain Agent Workflow — PDF-to-Podcast notebook",
+    "url": "https://github.com/togethercomputer/together-cookbook/blob/main/agents/Serial_Chain_Agent_Workflow.ipynb",
+    "platform": "GitHub",
+    "checkedOn": "2026-11-30"
+  }
+}

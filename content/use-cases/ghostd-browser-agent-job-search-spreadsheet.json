@@ -1,0 +1,38 @@
+{
+  "slug": "ghostd-browser-agent-job-search-spreadsheet",
+  "title": "Find Matching Job Listings from an Inbox and CV",
+  "oneLiner": "A browser-agent demo takes the builder's CV, scans their inbox, opens job listings, extracts listing details, and compiles them into a Google Sheet.",
+  "goal": "browser-and-computer-use",
+  "agent": "ghostd-browser-agent",
+  "agentName": "Ghostd browser agent",
+  "harness": "desktop-app",
+  "role": "Job seekers",
+  "evidence": "Reported",
+  "evidenceDetail": "Reported: in a Show HN post, the builder says they gave a CV to the agent and asked it to find matching jobs; it scanned the builder's inbox, opened job listings, extracted details, and built a Google Sheet. The thread describes this as a demo; no independently verified results or matching-accuracy metrics are provided.",
+  "addedOn": "2026-11-30",
+  "order": 53,
+  "whatItDoes": [
+    "Uses a CV as input to look for matching job opportunities.",
+    "Scans the user's inbox and opens job-listing pages.",
+    "Extracts listing details and compiles them into a Google Sheet."
+  ],
+  "requirements": [
+    "A CV and access to the inbox, job listings, and Google Sheets described in the demo; the post does not specify the underlying implementation or account-permission setup."
+  ],
+  "steps": [
+    "Provide the agent with a CV and ask it to find matching jobs.",
+    "The agent scans the inbox and opens job listings.",
+    "The agent extracts listing details and builds a Google Sheet."
+  ],
+  "configSnippet": "Not published in the Show HN post.",
+  "configLabel": "Configuration details",
+  "limitations": [
+    "The Show HN post describes a demo and does not publish an exact prompt, implementation details, or measured matching accuracy."
+  ],
+  "source": {
+    "title": "Show HN: AI agent that runs real browser workflows",
+    "url": "https://news.ycombinator.com/item?id=47322046",
+    "platform": "Hacker News Show HN",
+    "checkedOn": "2026-11-30"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "slug": "elastic-agent-builder-servicenow-laptop-refresh",
+  "title": "Conversational Laptop Refresh Requests with ServiceNow Fulfillment",
+  "oneLiner": "An Elastic Agent Builder assistant gathers and validates employee provisioning details in phases, then triggers an Elastic Workflow that checks a ServiceNow asset, submits a laptop-refresh catalog request, and indexes the transaction in Elasticsearch.",
+  "goal": "workflow-orchestration",
+  "agent": "elastic-agent-builder",
+  "agentName": "Elastic Agent Builder",
+  "harness": "no-code-builder",
+  "role": "IT service-desk and provisioning teams",
+  "evidence": "Documented",
+  "evidenceDetail": "Elastic Search Labs' provider-authored post documents the Agent Builder and Workflows architecture and includes example prompt and workflow details. The article says the post is based on a DevFest demonstration, the architecture diagram reflects the actual deployment, and its textual implementation and code snippets are streamlined illustrations that may differ from the live configuration. Zyvibe has not independently reproduced it; no results or performance metrics are asserted.",
+  "addedOn": "2026-11-30",
+  "order": 51,
+  "whatItDoes": [
+    "Collects employee and equipment-provisioning details through a phased conversation, validating inputs and confirming the request before invoking a workflow with a JSON payload.",
+    "Uses a workflow to look up the user's assigned computer in ServiceNow, apply device-eligibility logic, and submit the selected laptop request through the Service Catalog API.",
+    "Indexes request details, including the request ID, user, configuration item, laptop choice, and timestamp, in Elasticsearch.",
+    "The article's example eligibility policy includes checking whether a laptop is more than three years old; it does not report measured operational outcomes."
+  ],
+  "requirements": [
+    "Elastic Agent Builder and Elastic Workflows configured for the assistant and workflow.",
+    "A ServiceNow instance with the relevant asset and Service Catalog APIs available to the workflow.",
+    "ServiceNow credentials supplied through workflow secrets, as shown in the example.",
+    "Elasticsearch configured as the destination for indexing the submitted request record.",
+    "A system prompt defining the provisioning scope and the information to collect; exact production settings are not fully published."
+  ],
+  "steps": [
+    "Configure a specialized Agent Builder agent scoped to IT provisioning and give it a phased collection-and-validation prompt.",
+    "Collect the employee's personal, employment, shipping, and technical setup details, then confirm the collected request.",
+    "Have the agent invoke the laptop-refresh workflow with a JSON payload after the required information is validated.",
+    "Configure the workflow to retrieve the assigned computer from ServiceNow and apply the intended device-eligibility policy.",
+    "Submit the selected item through the ServiceNow Service Catalog API, then index the request details in Elasticsearch."
+  ],
+  "configSnippet": "MISSION: Collect complete employee IT-provisioning information. Gather it in phases (personal information, employment details, location and shipping, technical setup, confirmation); validate inputs immediately. After confirmation, invoke laptoprefreshworkflow with the collected JSON payload.",
+  "configLabel": "Illustrative agent instruction pattern",
+  "limitations": [
+    "The source says the written implementation and code snippets are streamlined for illustration and may differ from the live production configuration.",
+    "The source describes a DevFest demonstration and architecture; it does not establish independently verified results or quantify outcomes.",
+    "The article's sample workflow refers to environment-specific ServiceNow endpoints and mappings; it does not provide a universal ready-to-deploy configuration."
+  ],
+  "source": {
+    "title": "Using Elastic Agent Builder and Workflows to create an AI agent that automatically performs IT actions, such as laptop refreshes",
+    "url": "https://www.elastic.co/search-labs/blog/agent-builder-one-workflow",
+    "platform": "Elastic Search Labs developer blog",
+    "checkedOn": "2026-11-30"
+  }
+}

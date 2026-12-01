@@ -1,0 +1,47 @@
+{
+  "slug": "langgraph-human-reviewed-sql-agent",
+  "title": "Build a Human-Reviewed SQL Agent with LangGraph",
+  "oneLiner": "A LangGraph Python tutorial builds a SQLite question-answering workflow that inspects tables and schema, drafts and checks SQL, then pauses for human review before query execution.",
+  "goal": "workflow-orchestration",
+  "agent": "langgraph-sql-agent",
+  "agentName": "LangGraph SQL Agent",
+  "harness": "python-sdk",
+  "role": "Application developers building database assistants",
+  "evidence": "Documented",
+  "evidenceDetail": "LangGraph's official documentation describes a tutorial implementation, including its graph stages and human-review pattern. This is a provider-authored demo, not an independently reproduced workflow or a reported production result.",
+  "addedOn": "2026-12-01",
+  "order": 56,
+  "whatItDoes": [
+    "Provides database tools for listing tables and retrieving schema, then generates and checks a SQL query.",
+    "Uses LangGraph's Graph API to route a generated query to checking, or end when the model has already returned a response without a tool call.",
+    "Pauses before executing the SQL query so a person can approve the tool call, edit its arguments, or provide feedback.",
+    "Uses persistence to hold the interrupted run for review; the documentation says it can remain paused as long as the persistence layer remains alive."
+  ],
+  "requirements": [
+    "Python implementation using LangGraph's Graph API and the Python sqlite3 module.",
+    "A tool-calling model; the guide lists OpenAI, Anthropic, Azure, Google Gemini, AWS Bedrock, Hugging Face, and OpenRouter as options.",
+    "A SQLite database; the tutorial uses the Chinook sample database, which the guide says is hosted on a public Google Cloud Storage bucket.",
+    "A LangGraph persistence layer for pausing and resuming the human-review step.",
+    "LangSmith setup and environment variables are described for inspecting runs; use LangSmith if tracing is desired."
+  ],
+  "steps": [
+    "Choose a tool-calling model and configure the SQLite Chinook sample database.",
+    "Add database-interaction tools, including table listing, schema retrieval, and SQL query access.",
+    "Create graph nodes for listing tables, retrieving schema, generating a query, and checking the query.",
+    "Assemble the nodes in the Graph API, routing generated queries through the checker and ending when there is no tool call to run.",
+    "Wrap query execution with a human-in-the-loop interrupt and persistence; allow the reviewer to approve, edit arguments, or give feedback before execution."
+  ],
+  "configSnippet": "Model: any listed tool-calling provider/model\nDatabase: SQLite with Chinook sample data\nGraph stages: list tables → get schema → generate SQL → check SQL\nExecution gate: human interrupt before query execution; reviewer may approve, edit arguments, or give feedback\nPersistence: retain the interrupted run while the configured persistence layer remains alive",
+  "configLabel": "Documented tutorial configuration (workflow summary, not executable code)",
+  "limitations": [
+    "The documented example uses the Chinook sample SQLite database; the tutorial does not establish suitability for other schemas or production deployment.",
+    "The human-review pause depends on persistence; the source says the run can remain paused only as long as the persistence layer is alive.",
+    "The tutorial advises reviewing queries for unintended actions or inefficiencies; it does not report independent accuracy, security, performance, or cost results."
+  ],
+  "source": {
+    "title": "Build a custom SQL agent",
+    "url": "https://docs.langchain.com/oss/python/langgraph/sql-agent",
+    "platform": "LangGraph official documentation",
+    "checkedOn": "2026-12-01"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "slug": "port-ai-incident-triage-human-approval",
+  "title": "Human-Approved AI Incident Triage in Port",
+  "oneLiner": "A Port AI agent assesses an incident, drafts impact and communications, and recommends severity and responders; a Port workflow saves the suggestions and waits for a human to approve before moving the incident to investigation.",
+  "goal": "workflow-orchestration",
+  "agent": "port-ai-incident-triage",
+  "agentName": "Port incident triage AI agent",
+  "harness": "no-code-builder",
+  "role": "On-call engineers and SREs",
+  "evidence": "Documented",
+  "evidenceDetail": "Port's provider-authored documentation describes the incident triage agent, catalog access pattern, workflow setup, fields written, and human approval step. Zyvibe has not reproduced the workflow. The guide claims potential MTTR and SLA benefits but reports no measured results.",
+  "addedOn": "2026-12-02",
+  "order": 59,
+  "whatItDoes": [
+    "Analyzes incident context and suggests severity, business impact, owner, and response team; it can also draft internal and status-page communications.",
+    "Uses MCP-enabled catalog tools to discover relevant services, teams, users, and deployments.",
+    "Saves structured suggestions to the incident and pauses for a human to review and edit them.",
+    "After approval, writes final severity, owner, response team, triage timestamp, and investigating status to the incident."
+  ],
+  "requirements": [
+    "A Port account with onboarding completed and the incident blueprint pattern implemented.",
+    "Incidents synced into the Port catalog from PagerDuty or another alert source, with at least a primary_service property or alert context.",
+    "An incident-focused AI agent configured to access relevant catalog entities using the documented MCP tools."
+  ],
+  "steps": [
+    "Ensure the incident blueprint and incident records with service or alert context are available in Port.",
+    "Create a triage AI agent in Port and configure its access to relevant catalog entities using the documented MCP tool-name pattern.",
+    "Create a workflow that runs the agent, saves its structured suggestions to the incident, and pauses at an approval step.",
+    "Add a Triage & Response action and review widgets to the incident page.",
+    "Run the workflow for an incident in the Alert stage; review or edit suggestions, approve, and verify the incident fields and status."
+  ],
+  "configSnippet": "MCP tool-name pattern: `^(list|get|search|track|describe)_.*`; save structured triage suggestions, then pause for human approval.",
+  "configLabel": "Documented agent tool-access and workflow pattern",
+  "limitations": [
+    "The workflow depends on the Port incident blueprint and incident records containing primary_service or alert context.",
+    "Human review and approval are required before final triage fields are applied and the incident moves to investigating.",
+    "The provider's guide gives no measured outcome data for its stated MTTR or SLA benefits; this workflow has not been independently reproduced."
+  ],
+  "source": {
+    "title": "AI-powered incident management — Port documentation",
+    "url": "https://docs.port.io/guides/all/ai-powered-incident-management/",
+    "platform": "Port official documentation",
+    "checkedOn": "2026-12-02"
+  }
+}

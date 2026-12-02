@@ -1,0 +1,43 @@
+{
+  "slug": "workdone-ehr-medical-documentation-qa",
+  "title": "Near-Real-Time Medical Documentation QA in an EHR",
+  "oneLiner": "WorkDone's EHR-connected agents monitor chart documentation, flag potential errors for staff review, and in the described writable workflow seek provider approval before correcting confirmed mistakes; early pilots are read-only.",
+  "goal": "testing-and-qa",
+  "agent": "workdone",
+  "agentName": "WorkDone documentation-audit agents",
+  "harness": "api-service",
+  "role": "Clinical and compliance documentation staff",
+  "evidence": "Reported",
+  "evidenceDetail": "Reported in a first-person Launch HN post by Dmitry, Sergey, and Alex, who identify themselves as WorkDone co-founders. They describe agents monitoring EHR/EMR records through an event listener, flagging possible documentation issues for staff to check, and—if an error is confirmed—requesting provider approval before correction and retaining an audit trail. They say early pilots use read-only API access and acknowledge false positives could waste staff time. These are builder reports, not independently verified results; the post provides no measured outcomes or complete implementation configuration.",
+  "addedOn": "2026-12-02",
+  "order": 58,
+  "whatItDoes": [
+    "Monitors medical records as clinicians work, using an event listener connected to EHR/EMR APIs.",
+    "Flags possible documentation mistakes, such as a missing signature or suspicious timestamp, and asks responsible staff to double-check or clarify.",
+    "In the described writable workflow, requests provider approval for a confirmed correction and stores an audit trail; the founders say early pilots are read-only."
+  ],
+  "requirements": [
+    "A clinic or hospital EHR/EMR with API access for the described event listener.",
+    "The founders say the system uses clinical protocols, payor rules, regulatory guidance, and historical claim denials; the post does not provide a deployable setup or data-governance specification."
+  ],
+  "steps": [
+    "Connect the described secure event listener to the EHR/EMR APIs and monitor documentation as clinicians work.",
+    "In the early-pilot mode described by the founders, retrieve records read-only and flag potential documentation issues for staff review.",
+    "Ask responsible staff to double-check or clarify a flagged issue.",
+    "For the separately described writable workflow, request provider approval before applying a confirmed correction and retain an audit trail."
+  ],
+  "configSnippet": "Not provided in the Launch HN post.",
+  "configLabel": "Configuration details",
+  "limitations": [
+    "The founders say pilots are starting in read-only mode; the correction workflow they describe requires provider approval and should not be presented as a read-only pilot action.",
+    "They identify false positives as a risk that could waste staff time.",
+    "The post describes an early-stage system and provides no independently verified outcomes, performance metrics, complete prompt, or deployable configuration.",
+    "Medication-conflict checking is described as an extension in progress, not as a confirmed current capability."
+  ],
+  "source": {
+    "title": "Launch HN: WorkDone (YC P25) – AI Audit of Medical Charts",
+    "url": "https://news.ycombinator.com/item?id=44063000",
+    "platform": "Hacker News Launch HN",
+    "checkedOn": "2026-12-02"
+  }
+}

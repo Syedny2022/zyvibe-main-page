@@ -1,0 +1,46 @@
+{
+  "slug": "nvidia-maiw-wave-risk-resolution",
+  "title": "Human-Governed Resolution of Warehouse Wave Risk",
+  "oneLiner": "NVIDIA's Multi-Agent Intelligent Warehouse demo uses an SOP-driven agent to diagnose an at-risk fulfillment wave, consult labor, wave, or equipment specialists, recommend a governed intervention, and verify the simulated warehouse state after execution.",
+  "goal": "workflow-orchestration",
+  "agent": "nvidia-maiw",
+  "agentName": "NVIDIA Multi-Agent Intelligent Warehouse (MAIW)",
+  "harness": "python-sdk",
+  "role": "Warehouse operations managers and operators",
+  "evidence": "Documented",
+  "evidenceDetail": "Documented runnable demo in a provider-maintained GitHub repository. The README quickstart demonstrates the Labor Constraint + Wave Risk scenario, operator approval and post-execution verification; the accompanying wave-risk SOP specifies the diagnosis and specialist-review flow. This is not an independently reproduced production case. The README explicitly says Demo Mode uses a simulated warehouse and describes counterfactual metrics as simulated, not production measurements.",
+  "addedOn": "2026-12-02",
+  "order": 57,
+  "whatItDoes": [
+    "Runs a scenario in a simulated warehouse and assembles operational context across wave, labor, workers, equipment, tasks, and carrier cutoff.",
+    "The wave-risk SOP diagnoses the primary constraint as labor, wave sequencing, or equipment, consults relevant specialist agents, compares candidate interventions, and emits one recommendation for governance evaluation.",
+    "An operator approves a pending action in the UI; governed execution is followed by a state re-read and before/after outcome view. The SOP says approval or an execution response alone does not prove that the intended warehouse state change occurred."
+  ],
+  "requirements": [
+    "Python 3.11 or newer, Git, and Node.js 22 for the frontend.",
+    "An NVIDIA API key with access to the model used for agent analysis.",
+    "A Python virtual environment with the repository requirements and MAIW packages installed; the frontend dependencies are installed from src/ui/web."
+  ],
+  "steps": [
+    "Clone the MAIW repository, create and activate a Python virtual environment, install requirements.txt, then install the listed MAIW packages and apps/api in editable mode.",
+    "Create a .env containing NVIDIA_API_KEY; the README warns not to copy .env.example for Demo Mode because it selects the reference deployment profile.",
+    "Start the API with MAIW_DEMO_MODE=true and MAIW_PERSISTENCE_MODE=memory, then start the frontend from src/ui/web; confirm the API readiness endpoint reports the demo profile.",
+    "In the UI, choose Labor Constraint + Wave Risk and run MAIW Analysis; review the proposed action and governance checks.",
+    "Approve the pending action, then inspect the execution and outcome views to compare the simulated state before and after."
+  ],
+  "configSnippet": "# Demo Mode .env\nNVIDIA_API_KEY=nvapi-...\n\n# Start the API with demo settings\nMAIW_DEMO_MODE=true MAIW_PERSISTENCE_MODE=memory uvicorn maiw_api.app:app --reload --port 8001",
+  "configLabel": "Local Demo Mode configuration",
+  "limitations": [
+    "Demo Mode runs against a simulated warehouse and is not evidence of production warehouse results.",
+    "A valid NVIDIA API key with access to the model used for analysis is required; the README says analysis may fail when the key is missing, invalid, or lacks model access.",
+    "The quickstart's in-memory persistence is for development and loses state on restart.",
+    "Some legacy Equipment, Operations, and Safety pages require the full deployment stack and may fail in Demo Mode.",
+    "The README explicitly identifies its counterfactual metrics as simulated, not production measurements."
+  ],
+  "source": {
+    "title": "Multi-Agent Intelligent Warehouse (MAIW) — README Quickstart",
+    "url": "https://github.com/NVIDIA-AI-Blueprints/Multi-Agent-Intelligent-Warehouse/blob/main/README.md",
+    "platform": "GitHub README",
+    "checkedOn": "2026-12-02"
+  }
+}

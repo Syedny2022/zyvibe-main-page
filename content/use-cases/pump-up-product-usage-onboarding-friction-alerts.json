@@ -1,0 +1,40 @@
+{
+  "slug": "pump-up-product-usage-onboarding-friction-alerts",
+  "title": "Personalized User Onboarding with Friction Alerts",
+  "oneLiner": "Pump Up's founders report an agent reviews how a new user is using the product, recommends personalized next steps, and flags apparent stuck or rage-click behavior to the team in Slack.",
+  "goal": "workflow-orchestration",
+  "agent": "pump-up",
+  "agentName": "Pump Up workflow agent",
+  "harness": "no-code-builder",
+  "role": "Product onboarding and customer-success teams",
+  "evidence": "Provider-Supplied Claim",
+  "evidenceDetail": "In a first-person Show HN post, Pump Up's founders list this as a workflow they use with their own product: after signup an agent sees how a user is using the product, recommends personalized next steps, and flags users who get stuck or rage-click to the team in Slack. This is a provider-supplied report, not an independently verified result; the post does not describe implementation details or measured outcomes.",
+  "addedOn": "2026-12-03",
+  "order": 61,
+  "whatItDoes": [
+    "After signup, reviews information about how a user is using the product.",
+    "Recommends personalized next steps for that user.",
+    "Flags a user to the team in Slack if the user appears stuck or starts rage-clicking, as described by the founders."
+  ],
+  "requirements": [
+    "A Pump Up workflow agent with access to the user's product-usage context; the post does not explain how that context is provided.",
+    "Slack for the described team alerts."
+  ],
+  "steps": [
+    "Start the reported onboarding workflow after a user signs up.",
+    "Have the agent review the user's product activity and recommend personalized next steps.",
+    "When the user appears stuck or is rage-clicking, flag the issue to the team in Slack."
+  ],
+  "configSnippet": "Not provided in the Show HN post.",
+  "configLabel": "Configuration details",
+  "limitations": [
+    "The founders do not describe which product-usage signals are available to the agent or how stuck/rage-click behavior is detected.",
+    "The post provides no deployable configuration, independently verified outcomes, or measured impact; this is the founders' own account of their product."
+  ],
+  "source": {
+    "title": "Show HN: Pump Up – Build agentic workflows to grow your startup",
+    "url": "https://news.ycombinator.com/item?id=50733032",
+    "platform": "Hacker News Show HN",
+    "checkedOn": "2026-12-03"
+  }
+}

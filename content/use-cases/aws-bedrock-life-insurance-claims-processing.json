@@ -1,0 +1,48 @@
+{
+  "slug": "aws-bedrock-life-insurance-claims-processing",
+  "title": "AWS Sample: Multi-Agent Life-Insurance Claim Processing",
+  "oneLiner": "An AWS reference demo uses event-triggered specialist agents to verify beneficiaries, extract claim documents, check policy and fraud signals, and assemble a structured decision; incomplete or exceptional claims are escalated for adjuster review.",
+  "goal": "workflow-orchestration",
+  "agent": "aws-bedrock-insurance-claims",
+  "agentName": "AWS Bedrock claims-processing sample",
+  "harness": "python-sdk",
+  "role": "Life-insurance claims operations and adjusters",
+  "evidence": "Documented",
+  "evidenceDetail": "The AWS Samples README documents a functional sample implementation, its event-driven claim-processing sequence, six specialist agents across four phases, deployment prerequisites, test scenarios, and production caveats. Zyvibe has not independently deployed or tested the sample; expected demo outcomes are not presented as measured performance.",
+  "addedOn": "2026-12-03",
+  "order": 60,
+  "whatItDoes": [
+    "Accepts a death-benefit claim through a claimant portal and records it for asynchronous processing.",
+    "Checks whether required documents such as a death certificate, medical records, and beneficiary ID are present; missing-document cases are escalated without an AI call.",
+    "For complete submissions, runs a four-phase, six-agent pipeline: beneficiary authentication and document extraction in parallel; policy verification and fraud detection in parallel; adjudication; then synthesis of a structured JSON decision.",
+    "Returns an approved, denied, or escalated decision with reasoning and a fraud score; escalated cases appear in an adjuster workbench.",
+    "Allows a claimant to upload missing documents and resubmit the claim for re-evaluation."
+  ],
+  "requirements": [
+    "An AWS account with Amazon Bedrock access to a Claude Sonnet-class or newer model and Titan Embeddings.",
+    "Node.js 18 or newer, Python 3.11 or newer, AWS CLI, and AWS CDK CLI.",
+    "AWS infrastructure deployed using the repository's deployment script or documented manual CDK steps."
+  ],
+  "steps": [
+    "Clone the AWS sample repository, configure AWS credentials and model access, then follow its deployment guide or run scripts/deploy.sh.",
+    "Submit a death-benefit claim in the claimant portal and provide the supporting documents, or select one of the sample's predefined test scenarios.",
+    "The event-driven processor checks whether required documents are present; it escalates an incomplete claim before invoking the AI pipeline.",
+    "For a complete claim, let the AgentCore supervisor run beneficiary verification, document extraction, policy verification, fraud detection, adjudication, and decision synthesis.",
+    "Review the structured result in the claimant experience or adjuster workbench; upload missing documents and resubmit an escalated claim when appropriate."
+  ],
+  "configSnippet": "Document gate: missing required claim documents → escalate without an AI call; all required documents present → invoke the AgentCore supervisor. Pipeline: Authenticator + Extractor → Policy Verification + Fraud Detection → Adjudication → structured decision synthesis.",
+  "configLabel": "README-documented claim pipeline and document-completeness gate",
+  "limitations": [
+    "The repository labels this sample code as non-production and calls for additional security, legal, regulatory, and integration hardening before production use.",
+    "The demo uses an in-memory dictionary with nine seeded policies; it is not connected to a real policy-administration system.",
+    "Document verification reads plain-text content and does not include OCR, image processing, or handwriting recognition.",
+    "A single adjuster can approve or deny without peer review in the demo; the README recommends a dual-approval workflow for production.",
+    "The repository's expected outcomes are scripted demo scenarios, not independently verified performance results; deployed AWS resources may incur service charges."
+  ],
+  "source": {
+    "title": "Insurance Claims Processing — Agentic AI Solution README",
+    "url": "https://github.com/aws-samples/sample-agentic-insurance-claims-processing-demo/blob/main/README.md",
+    "platform": "GitHub (AWS Samples repository)",
+    "checkedOn": "2026-12-03"
+  }
+}

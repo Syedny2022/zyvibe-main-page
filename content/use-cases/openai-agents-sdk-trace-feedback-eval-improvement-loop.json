@@ -1,0 +1,48 @@
+{
+  "slug": "openai-agents-sdk-trace-feedback-eval-improvement-loop",
+  "title": "Agent Improvement Loop from Traces to Eval-Driven Harness Changes",
+  "oneLiner": "An official OpenAI Cookbook notebook runs a financial-diligence agent on fictional company data, then turns its traces and human/model feedback into Promptfoo evals and a ranked HALO/Codex change handoff.",
+  "goal": "testing-and-qa",
+  "agent": "openai-agents-sdk",
+  "agentName": "OpenAI Agents SDK",
+  "harness": "python-sdk",
+  "role": "Agent developers and evaluation engineers",
+  "evidence": "Documented",
+  "evidenceDetail": "OpenAI's official Cookbook documents a runnable notebook and its trace, feedback, evaluation, optimization, and developer-handoff stages. It uses fictional acquisition-diligence data and is not independent evidence of production outcomes; Zyvibe has not reproduced it.",
+  "addedOn": "2026-12-03",
+  "order": 62,
+  "whatItDoes": [
+    "Generates synthetic diligence materials, runs an OpenAI Agents SDK analyst over five questions, and captures traces and reviewable output artifacts.",
+    "Adds example human feedback and fresh model-generated feedback over those runs.",
+    "Turns the feedback into Promptfoo evals and runs a validation gate for the current behavior; the documented workflow uses existing trace outputs, while testing a changed harness requires a provider that runs the candidate agent.",
+    "Passes traces, feedback, evals, and gate results to HALO to rank proposed harness changes and write a Codex-ready implementation handoff.",
+    "Leaves developers to review the recommendations and implement the next harness revision; the handoff is not itself an automatic code change."
+  ],
+  "requirements": [
+    "Python with the openai, openai-agents, and halo-engine packages.",
+    "Node.js with npx available for the Promptfoo evaluation gate.",
+    "An OPENAI_API_KEY and a run from the cookbook repository root."
+  ],
+  "steps": [
+    "Create the notebook's fictional company diligence workspace and configure its OpenAI Agents SDK analyst, evidence rules, tools, and output requirements.",
+    "Run the five default analyst questions, capturing traces and required answer, risk, citation, and evidence artifacts.",
+    "Add the notebook's example human-review feedback and generate model feedback from the traces.",
+    "Generate Promptfoo eval definitions from the traces and feedback, then run the validation gate against the current trace outputs.",
+    "Pass the harness, traces, feedback, generated evals, and gate results to HALO; review its ranked recommendations in the generated Codex handoff before implementing changes."
+  ],
+  "configSnippet": "python -m venv .venv && source .venv/bin/activate && pip install openai openai-agents halo-engine\nexport OPENAI_API_KEY=...\n# Node.js with npx is also required for the Promptfoo gate.",
+  "configLabel": "Cookbook notebook prerequisites",
+  "limitations": [
+    "The agent analyzes a fictional company's synthetic diligence data, and the notebook uses example human-feedback input rather than an interactive reviewer workflow.",
+    "The documented Promptfoo gate evaluates the current trace outputs; testing a revised harness requires changing the provider to run the candidate agent.",
+    "The cookbook cautions that model-generated evals should be checked by people for accuracy, representativeness, and relevance before they become a lasting test suite.",
+    "HALO produces a developer-facing Codex handoff; a developer still reviews and implements the proposed harness changes.",
+    "The workflow makes fresh model calls and does not report independently measured production results."
+  ],
+  "source": {
+    "title": "Build an Agent Improvement Loop with Traces, Evals, and Codex",
+    "url": "https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement_loop",
+    "platform": "OpenAI Cookbook (official workflow guide)",
+    "checkedOn": "2026-12-03"
+  }
+}

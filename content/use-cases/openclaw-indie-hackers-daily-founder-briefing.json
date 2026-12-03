@@ -1,0 +1,39 @@
+{
+  "slug": "openclaw-indie-hackers-daily-founder-briefing",
+  "title": "Daily Founder Briefings from Multiple Apps and Websites",
+  "oneLiner": "Indie Hacker Jun Gong reports using OpenClaw via Clawdi for daily briefings so they can start the day without checking at least three apps and multiple websites.",
+  "goal": "workflow-orchestration",
+  "agent": "openclaw",
+  "agentName": "OpenClaw",
+  "harness": "self-hosted-assistant",
+  "role": "Solo founders",
+  "evidence": "Reported",
+  "evidenceDetail": "Jun Gong describes using OpenClaw via Clawdi for daily briefings in a public Indie Hackers post. The author also describes setting up skills and connecting existing tools, but does not name the briefing's data sources or technical integrations. The account is a first-person report, not independently verified; the author says the setup helps save some time but supplies no measured result.",
+  "addedOn": "2026-12-03",
+  "order": 63,
+  "whatItDoes": [
+    "Produces a daily briefing that the author uses instead of starting the day by checking at least three apps and multiple websites.",
+    "Runs through the author's OpenClaw setup via Clawdi; the post does not identify the briefing's specific source apps or sites."
+  ],
+  "requirements": [
+    "OpenClaw installed and running through the setup described by the author via Clawdi.",
+    "Access to the information sources needed for a briefing; the post does not specify which sources or their connection method."
+  ],
+  "steps": [
+    "Install OpenClaw and complete the initial setup; the author reports using Clawdi for this setup.",
+    "Connect the tools and workflows the founder wants to use, and add task-relevant skills as needed.",
+    "Start with one repeatable task: use the agent for a daily briefing in place of manually checking multiple apps and websites."
+  ],
+  "configSnippet": "Not provided in the Indie Hackers post.",
+  "configLabel": "Configuration details",
+  "limitations": [
+    "The post does not identify the apps or websites included in the briefing, the integrations used, or the technical configuration.",
+    "The author describes a personal benefit in qualitative terms but gives no measured outcomes; this is a first-person report, not independent testing."
+  ],
+  "source": {
+    "title": "How I use an AI agent as a solo founder",
+    "url": "https://www.indiehackers.com/post/how-i-use-an-ai-agent-as-a-solo-founder-69d272a26c",
+    "platform": "Indie Hackers post",
+    "checkedOn": "2026-12-03"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "slug": "crewai-meeting-notes-to-trello-tasks-slack",
+  "title": "Turn Meeting Notes into Trello Tasks and Slack Updates",
+  "oneLiner": "CrewAI's documented meeting-assistant flow turns meeting notes into follow-up tasks, adds them to Trello, saves a CSV, and notifies a Slack channel.",
+  "goal": "workflow-orchestration",
+  "agent": "crewai",
+  "agentName": "CrewAI Meeting Assistant Flow",
+  "harness": "python-sdk",
+  "role": "Teams that convert meeting transcripts into tracked follow-up work",
+  "evidence": "Documented",
+  "evidenceDetail": "The official CrewAI examples repository documents a runnable Meeting Assistant Flow. Its README describes loading a meeting-notes file, generating tasks with MeetingAssistantCrew, creating Trello tasks, saving them to CSV, and sending a Slack notification. The README documents an example implementation, not independently verified production use or task-quality results.",
+  "addedOn": "2026-12-04",
+  "order": 65,
+  "whatItDoes": [
+    "Loads meeting notes or transcript text from `meeting_notes.txt`.",
+    "Runs MeetingAssistantCrew to generate follow-up tasks from the transcript.",
+    "Adds the generated tasks to a configured Trello board and list.",
+    "Saves the new tasks to `new_tasks.csv` and notifies a configured Slack channel."
+  ],
+  "requirements": [
+    "Python 3.10 through 3.13, CrewAI 0.130.0, and the example's installed dependencies.",
+    "An `OPENAI_API_KEY` and `SERPER_API_KEY` in the environment file.",
+    "Trello API key, token, board ID, and list ID for task creation.",
+    "Slack token and channel ID for notifications."
+  ],
+  "steps": [
+    "Place meeting notes in `meeting_notes.txt` and configure the agents and tasks in the example project.",
+    "Install CrewAI and the project dependencies with `crewai install`.",
+    "Set the OpenAI, Serper, Trello, and Slack environment variables and configure the target Trello board/list and Slack channel.",
+    "Run `crewai run` from the project root to generate tasks, create Trello cards, save the CSV, and post the Slack notification."
+  ],
+  "configSnippet": "crewai run",
+  "configLabel": "Run command from the example README",
+  "limitations": [
+    "The README is an example project and does not report independent deployment, task-accuracy, or time-savings results.",
+    "The documented flow writes generated tasks to Trello; the README does not describe a human approval gate before that write.",
+    "The workflow depends on configured API credentials and access to the selected Trello board/list and Slack channel."
+  ],
+  "source": {
+    "title": "CrewAI Meeting Assistant Flow README",
+    "url": "https://github.com/crewAIInc/crewAI-examples/blob/main/flows/meeting_assistant_flow/README.md",
+    "platform": "GitHub README",
+    "checkedOn": "2026-12-04"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "slug": "appian-ai-case-triage-routing",
+  "title": "Prioritize and Route Cases with an Appian Triage Agent",
+  "oneLiner": "Appian's tutorial wires a process agent to read a case record, set its category, priority, and assignee group, then update the case through a process model.",
+  "goal": "workflow-orchestration",
+  "agent": "appian-ai-agent",
+  "agentName": "Appian Case Triage AI Agent",
+  "harness": "no-code-builder",
+  "role": "Case-management and service teams building Appian workflows",
+  "evidence": "Documented",
+  "evidenceDetail": "Appian's Suite 26.10 tutorial demonstrates how to build and test a Process Agent for incoming-case triage, then connect it to a process model that writes the agent's decisions to the case record. This is a documented tutorial workflow; the page does not report an independently verified production deployment or measured outcomes.",
+  "addedOn": "2026-12-04",
+  "order": 66,
+  "whatItDoes": [
+    "Reads a case record and, optionally, supporting documents to understand the request.",
+    "Infers the case category and urgency, uses configured rules to determine priority and assignee group, and writes a short reasoning note.",
+    "Starts a process model that updates the case record and can include additional actions such as sending notifications.",
+    "Can be invoked by a process on case creation or update, or on demand through a Triage Now interface action."
+  ],
+  "requirements": [
+    "Appian advanced or premium capability tier; the tutorial notes that usage limits may apply.",
+    "A Case record type with relevant fields and a process model such as `PM_UpdateCaseAndAssign` that writes the updated record.",
+    "Add the case record type and process model as agent tools; optionally add expression rules such as `calcPriority` and `routeGroup`, plus document tools when attachments are needed.",
+    "The initiating user or account must have permission to access every tool the agent may call."
+  ],
+  "steps": [
+    "Define the triage fields and prepare the Case record type, process model, and any priority or routing rules.",
+    "Create a Process Agent with instructions to read the case, infer category and urgency, choose priority and assignee group, and summarize its reasoning.",
+    "Add the record, rule, process-model, and optional document tools; configure a case-record input and output.",
+    "Test with sample cases, inspect the step history and outputs, and refine the instructions or tools as needed.",
+    "Integrate the agent into a case-creation or case-update process, or expose it through an on-demand Triage Now action."
+  ],
+  "configSnippet": "Given a Case record: read the case details and any provided documents; infer category and urgency; call the configured priority and routing rules; summarize the reasoning in one or two sentences; start the case-update process. Do not include PII in notes and never modify closed cases.",
+  "configLabel": "Condensed instruction pattern from Appian's tutorial",
+  "limitations": [
+    "The page documents a tutorial pattern rather than reporting a production deployment or measured triage accuracy.",
+    "Appian advanced or premium capabilities are required, and the documentation notes that usage limits may apply.",
+    "The tutorial's prompt explicitly says to omit PII from notes and never modify closed cases; the flow depends on the configured tools and the initiating user's permissions."
+  ],
+  "source": {
+    "title": "Tutorial: Build a Triage Agent",
+    "url": "https://docs.appian.com/suite/help/26.10/build-triage-agent-tutorial.html",
+    "platform": "Appian documentation",
+    "checkedOn": "2026-12-04"
+  }
+}

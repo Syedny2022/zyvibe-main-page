@@ -1,0 +1,46 @@
+{
+  "slug": "opencode-ollama-industry-software-research",
+  "title": "Research Industry Software, Features, Pricing, and Complaints",
+  "oneLiner": "A developer reports using an OpenCode CLI agent with local Ollama to build an industry-to-software catalog and queue follow-up research for each tool.",
+  "goal": "research-and-data-synthesis",
+  "agent": "opencode",
+  "agentName": "OpenCode CLI Agent",
+  "harness": "terminal-cli",
+  "role": "Solo builders conducting industry and software-market research",
+  "evidence": "Reported",
+  "evidenceDetail": "In a first-person Dev.to post, the author describes an OpenCode and Ollama pipeline for discovering industries, mapping software tools to them, and researching each tool's features, pricing, and complaints. The author reports roughly 100 industries, 1,400 tools, 27,000 feature records, 7,500 complaint records, and 2,000 pricing entries; these counts are self-reported and not independently verified.",
+  "addedOn": "2026-12-04",
+  "order": 67,
+  "whatItDoes": [
+    "Uses an agent to expand a target geography into industries and sub-industries, then discover software tools associated with those industries.",
+    "Runs separate research tasks for a tool's features, pricing, and complaints rather than asking for all details in one large request.",
+    "Stores research tasks in a queue with completed or error status so interrupted work can resume at pending tasks.",
+    "The author reports that the pipeline accumulated a large catalog and sets of feature, complaint, and pricing entries; the reported quantities are not independently verified."
+  ],
+  "requirements": [
+    "OpenCode CLI configured with web-search and web-fetch tools; the author uses its `opencode run` command for research tasks.",
+    "The described local setup uses Ollama with Ministral-3:8B and a 32K context window.",
+    "A Python command-line application and SQLite database for the research catalog and task queue; the author also mentions SQLModel and SQLAlchemy.",
+    "The project uses `uv` to run research commands and needs a defined starting list of industries or a way to generate one."
+  ],
+  "steps": [
+    "Ask the agent to expand the target geography into a working list of industries and sub-industries.",
+    "Create a SQLite-backed database and seed it with the industries to research.",
+    "Run a Python discovery command that researches software tools by industry, in batches of about ten and skipping tools already recorded to reduce timeouts.",
+    "Create separate queued tasks for each tool's features, pricing, and complaints instead of combining those requests.",
+    "Resume pending tasks in small batches, for example with `uv run app research run --limit 10`."
+  ],
+  "configSnippet": "uv run app research run --limit 10",
+  "configLabel": "Batch queue command from the author's workflow",
+  "limitations": [
+    "This is a first-person developer report; reported catalog and record counts are not independently verified, and the post does not provide an external quality evaluation.",
+    "The author reports timeouts, sites with anti-bot measures or authorization requirements, and missing product information; some research tasks can fail and require reruns.",
+    "The author says the staged research process still needs manual initiation and has not yet become a single start-and-run automation."
+  ],
+  "source": {
+    "title": "How I'm Using AI Agents to Find My Next Product Idea",
+    "url": "https://dev.to/grovertek/how-im-using-ai-agents-to-find-my-next-product-idea-527j",
+    "platform": "Dev.to post",
+    "checkedOn": "2026-12-04"
+  }
+}

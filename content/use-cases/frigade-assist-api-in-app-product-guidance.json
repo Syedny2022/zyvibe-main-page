@@ -1,0 +1,45 @@
+{
+  "slug": "frigade-assist-api-in-app-product-guidance",
+  "title": "In-App Product Guidance from an Agent Tool Call",
+  "oneLiner": "Frigade's founder describes an Assist API tool that uses the user's current app context to start an on-screen walkthrough, return an explanation, or decline a request it cannot help with.",
+  "goal": "browser-and-computer-use",
+  "agent": "frigade-assist-api",
+  "agentName": "Frigade Assist API",
+  "harness": "api-service",
+  "role": "SaaS product and support teams embedding guidance in an existing in-app agent",
+  "evidence": "Provider-Supplied Claim",
+  "evidenceDetail": "In a public Show HN post, Frigade's founder says a parent agent can call Assist API as a tool. A browser-based agent explores the product using a supplied test account and builds a UI map; at query time, Assist API gathers screen context, permissions, and feature flags, then returns an on-screen guide, conceptual text answer, or rejection. The post does not provide independently verified results or measured accuracy.",
+  "addedOn": "2026-12-04",
+  "order": 64,
+  "whatItDoes": [
+    "An existing in-app assistant calls Frigade Assist API as a tool with the user's question or goal.",
+    "A browser-based agent signs into a supplied test account, explores product workflows, and builds a map that can be queried later.",
+    "For a query, the tool considers what the user sees, their permissions, and feature flags; it may return an on-screen guide, a text explanation, or a rejection when it cannot help.",
+    "The founder says the product map can be refreshed on a schedule or from CI/CD when the product changes."
+  ],
+  "requirements": [
+    "A parent agent that supports tool calling and an in-product/browser-side tool handler for Assist API.",
+    "A test or staging account that lets Frigade's browser agent explore the product workflows it needs to explain.",
+    "A JavaScript tool definition that passes the user's product question or task to the Assist API.",
+    "Optional help-center or training documents can supplement the product map, according to the founder."
+  ],
+  "steps": [
+    "Provide a test account for the browser-based agent to explore the product and build its workflow map.",
+    "Register Assist API as a tool in the existing in-product agent, with a query string describing the user's goal.",
+    "When the tool is called, return the service's on-screen guide, conceptual answer, or refusal to the parent agent.",
+    "Refresh the product map on a schedule or through CI/CD as the application changes."
+  ],
+  "configSnippet": "const frigade_guide_tool = {\n  description: 'Call this tool to answer product questions or guide the user through a task.',\n  parameters: { query: { type: 'string', description: 'What the user is asking or wants to do' } },\n  run: ({ query }) => frigade.assist({ query }),\n};",
+  "configLabel": "Assist API tool definition from the Show HN post",
+  "limitations": [
+    "This is a provider's description of its own service, not an independent evaluation; the post reports no measured accuracy or production outcomes.",
+    "The post does not detail the required account privileges, credential isolation, or technical controls for limiting what the browser agent can access.",
+    "The tool can return a guide or answer only when it can resolve the user's request; the founder says it can also reject a request it cannot help with."
+  ],
+  "source": {
+    "title": "Show HN: Give your AI agent on-screen guides that show users where to click",
+    "url": "https://news.ycombinator.com/item?id=49627872",
+    "platform": "Hacker News Show HN",
+    "checkedOn": "2026-12-04"
+  }
+}

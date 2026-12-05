@@ -94,7 +94,7 @@ export const PLACEMENTS: Placement[] = [
       "One listed builder project in the Builder Showcase with an Advertisement label and one sponsored outbound link.",
     includes: [
       "One of 2 active sponsor slots",
-      "One-time 30-day placement; renew only by a new checkout",
+      "One-time 30-day placement with no auto-renewal; renew only by a new checkout",
       "Manual approval and URL review before the placement goes live",
     ],
   },

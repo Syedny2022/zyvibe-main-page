@@ -44,7 +44,7 @@ export default function PromotePage() {
           </p>
           <p className="page-lead">
             Paid placement separate from editorial content. There are {COMMERCIAL_PRICING.activeCap};
-            this is a one-time 30-day placement; renew only by a new checkout. Manual approval is required
+            this is a one-time 30-day placement with no auto-renewal; renew only by a new checkout. Manual approval is required
             before the placement goes live, and automated publishing never overwrites it.
           </p>
         </div>

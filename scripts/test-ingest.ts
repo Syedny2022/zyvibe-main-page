@@ -48,7 +48,7 @@ const valid = {
   goal: "code-and-repo-automation",
   agent: "test-agent",
   harness: "terminal-cli",
-  source_url: `https://example.com/ingest-check-${suffix}`,
+  source_url: `https://ingest-check-${suffix}.test/verified`,
   prompt_snippet: "Summarize the repository change and list the tests that should run before merge.",
   slug: `test-ingest-${suffix}`,
 };
@@ -76,7 +76,7 @@ async function main() {
   const missing = await post({ ...valid, summary: "" }, SECRET);
   check("rejects missing summary (400)", missing.status === 400, missing);
 
-  const badUrl = await post({ ...valid, source_url: "http://example.com/not-https" }, SECRET);
+  const badUrl = await post({ ...valid, source_url: "http://invalid.test/not-https" }, SECRET);
   check("rejects a non-https source_url (400)", badUrl.status === 400, badUrl);
 
   const badHarness = await post({ ...valid, harness: "not-a-harness" }, SECRET);

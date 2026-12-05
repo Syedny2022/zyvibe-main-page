@@ -37,7 +37,7 @@ export default function PromotePage() {
             <span>Advertise</span>
           </nav>
           <p className="page-eyebrow label-caps">Advertisement · 2 slots max · Stripe Checkout</p>
-          <h1 className="page-title">One Monthly Sponsor Plan</h1>
+          <h1 className="page-title">One-Time 30-Day Sponsor Placement</h1>
           <p className="page-lead">
             Reserve a Builder Showcase sponsor slot for {COMMERCIAL_PRICING.monthly}. Every approved
             placement is labeled <strong>Advertisement</strong> on the homepage and showcase page.

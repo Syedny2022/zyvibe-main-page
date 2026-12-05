@@ -113,7 +113,7 @@ export function getPlaybook(slug: string): Playbook | undefined {
 function activatePaidPlacement(record: PlacementRecord): ShowcaseItem | null {
   const placement = placementById(record.placement);
   if (!placement || record.status !== "active" || !record.activatedAt) return null;
-  const expiresAt = new Date(record.activatedAt).getTime() + placement.durationDays * 86_400_000;
+  const expiresAt = record.expiresAt ? new Date(record.expiresAt).getTime() : new Date(record.activatedAt).getTime() + placement.durationDays * 86_400_000;
   if (Number.isNaN(expiresAt) || Date.now() > expiresAt) return null;
   return {
     slug: `placement-${record.stripeSessionId ?? record.id}`,

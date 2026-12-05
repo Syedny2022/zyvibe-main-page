@@ -67,6 +67,7 @@ export type PlacementRecord = {
   status: "active" | "needs_review";
   urlCheck: { ok: boolean; status: number | null; finalUrl: string | null; reason: string } | null;
   activatedAt: string | null;
+  expiresAt?: string | null;
   createdAt: string;
 };
 

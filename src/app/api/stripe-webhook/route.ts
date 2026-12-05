@@ -24,7 +24,7 @@ export async function POST(request: Request) {
   const object = event.data?.object ?? {};
   const buyer = String(object.customer_details?.email ?? object.customer_email ?? object.email ?? "").trim();
   const paid = event.type === "checkout.session.completed"
-    ? object.payment_status === "paid"
+    ? object.mode === "payment" && object.payment_status === "paid"
     : event.type === "invoice.paid"
       ? object.paid === true || object.status === "paid" || object.payment_status === "paid"
       : false;
@@ -38,8 +38,11 @@ export async function POST(request: Request) {
     const validUrl = await checkUrl(targetUrl);
     const records = await readSponsorRecords();
     const active = records.filter((r) => r.status === "active" && r.activatedAt && Date.now() < new Date(r.activatedAt).getTime() + 30 * 86400000);
-    if (active.length < 2 || records.some((r) => r.stripeSessionId === id)) {
-      records.push({ id: crypto.randomUUID(), placement: "showcase-monthly", projectName: fields.brandoragentname || "Pending sponsor", projectUrl: targetUrl, builderName: fields.brandoragentname || "Pending", email: buyer, stripeSessionId: id, amountTotal: Number(object.amount_total ?? object.amount_paid ?? 0) || null, currency: String(object.currency || "usd"), status: validUrl.ok ? "active" : "needs_review", urlCheck: validUrl, activatedAt: validUrl.ok ? new Date().toISOString() : null, createdAt: new Date().toISOString() });
+    if (active.length < 2 || records.some((r) => r.projectUrl === targetUrl || r.stripeSessionId === id)) {
+      const existing = records.find((r) => r.projectUrl === targetUrl && r.status === "active");
+      const start = existing?.activatedAt ? new Date(existing.activatedAt) : new Date();
+      const expiresAt = new Date(Math.max(Date.now(), start.getTime()) + 30 * 86400000).toISOString();
+      records.push({ id: crypto.randomUUID(), placement: "showcase-30-day", projectName: fields.brandoragentname || "Pending sponsor", projectUrl: targetUrl, builderName: fields.brandoragentname || "Pending", email: buyer, stripeSessionId: id, amountTotal: Number(object.amount_total ?? object.amount_paid ?? 0) || null, currency: String(object.currency || "usd"), status: validUrl.ok ? "active" : "needs_review", urlCheck: validUrl, activatedAt: validUrl.ok ? new Date().toISOString() : null, expiresAt, createdAt: new Date().toISOString() });
       await writeSponsorRecords(records.slice(-200));
     }
     await sendEmail({ to: buyer ? [buyer] : [ADMIN], subject: `[paid] ${SITE} sponsor queued`, html: receipt, replyTo: ADMIN });

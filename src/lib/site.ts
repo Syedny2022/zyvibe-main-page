@@ -77,7 +77,7 @@ export type Placement = {
 
 export const COMMERCIAL_PRICING = {
   monthly: "$49 / 30 days",
-  paymentLink: "https://buy.stripe.com/3cIcN435fgg1axf1JWdZ602",
+  paymentLink: "https://buy.stripe.com/fZubJ06hr9RDcFn2O0dZ604",
   activeCap: "2 slots max",
 } as const;
 

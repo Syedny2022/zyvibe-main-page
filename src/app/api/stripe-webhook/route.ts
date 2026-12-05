@@ -24,12 +24,10 @@ export async function POST(request: Request) {
   const object = event.data?.object ?? {};
   const buyer = String(object.customer_details?.email ?? object.customer_email ?? object.email ?? "").trim();
   const paid = event.type === "checkout.session.completed"
-    ? object.mode === "payment" && object.payment_status === "paid"
-    : event.type === "invoice.paid"
-      ? object.paid === true || object.status === "paid" || object.payment_status === "paid"
-      : false;
+    && object.mode === "payment"
+    && object.payment_status === "paid";
 
-  if (paid && (event.type === "checkout.session.completed" || event.type === "invoice.paid")) {
+  if (paid) {
     const amount = formatAmount(object.amount_total ?? object.amount_paid ?? object.total, object.currency);
     const id = String(object.id ?? event.id ?? "unknown");
     const receipt = `<h2>Zyvibe payment received</h2><p>Your <strong>${PLAN}</strong> payment for ${SITE} was received (${amount}).</p><p>Your placement is queued for manual editorial and link verification. ${CAP} are available, and approval is required before publication. Monthly renewal and cancellation are managed in Stripe.</p><p>Reference: ${escapeHtml(id)}</p>`;
@@ -47,7 +45,7 @@ export async function POST(request: Request) {
     }
     await sendEmail({ to: buyer ? [buyer] : [ADMIN], subject: `[paid] ${SITE} sponsor queued`, html: receipt, replyTo: ADMIN });
     await sendEmail({ to: [ADMIN], subject: `[paid] ${SITE} sponsor fulfillment alert`, html: `<h2>Paid sponsor fulfillment alert</h2><p>Site: ${SITE}</p><p>Plan: ${PLAN}</p><p>Amount: ${amount}</p><p>Buyer: ${escapeHtml(buyer || "not provided")}</p><p>Stripe event/object: ${escapeHtml(String(event.id))} / ${escapeHtml(id)}</p>` });
-  } else if (["invoice.payment_failed", "checkout.session.expired", "customer.subscription.deleted"].includes(event.type)) {
+  } else if (["invoice.payment_failed", "payment_intent.payment_failed", "checkout.session.expired", "customer.subscription.deleted"].includes(event.type)) {
     const id = String(object.id ?? event.id ?? "unknown");
     const title = event.type === "customer.subscription.deleted" ? "subscription canceled" : event.type === "invoice.payment_failed" ? "payment failed" : "checkout expired";
     const notice = `<h2>Zyvibe sponsor ${title}</h2><p>No paid placement was activated or renewed for ${SITE}.</p><p>Reference: ${escapeHtml(id)}</p>`;

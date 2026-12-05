@@ -1,4 +1,4 @@
-const TO = "syedmohnyc@gmail.com";
+const TO = "moh@zyvibe.com";
 const FROM = "Zyvibe <receipts@mail.zyvibe.com>";
 
 const json = (body, status = 200) =>

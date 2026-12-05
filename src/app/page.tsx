@@ -46,7 +46,7 @@ export const metadata: Metadata = {
 };
 
 // Revalidated so an activated paid placement appears without a redeploy.
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 const QUEUE_SLUGS = [
   "claude-code-spec-driven-development",

@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 };
 
 // Revalidated so an activated paid placement appears without a redeploy.
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 export default async function ShowcasePage() {
   const items = await getShowcase();

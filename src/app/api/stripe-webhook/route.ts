@@ -1,12 +1,13 @@
 import { NextResponse } from "next/server";
+import { claimStripeEvent, readSponsorRecords, writeSponsorRecords } from "@/lib/sponsors";
 
 export const runtime = "edge";
 
 const SITE = "zyvibe.com";
-const PLAN = "$49/month Builder Showcase Sponsor";
+const PLAN = "$49 / 30 days Builder Showcase Sponsor";
 const CAP = "2 active slots";
 const FROM = "Zyvibe <receipts@mail.zyvibe.com>";
-const ADMIN = "syedmohnyc@gmail.com";
+const ADMIN = "moh@zyvibe.com";
 
 export async function POST(request: Request) {
   const secret = process.env.STRIPE_WEBHOOK_SECRET;
@@ -19,6 +20,7 @@ export async function POST(request: Request) {
 
   let event: StripeEvent;
   try { event = JSON.parse(raw) as StripeEvent; } catch { return NextResponse.json({ error: "Invalid JSON" }, { status: 400 }); }
+  if (event.id && !(await claimStripeEvent(event.id))) return NextResponse.json({ received: true, duplicate: true });
   const object = event.data?.object ?? {};
   const buyer = String(object.customer_details?.email ?? object.customer_email ?? object.email ?? "").trim();
   const paid = event.type === "checkout.session.completed"
@@ -31,13 +33,22 @@ export async function POST(request: Request) {
     const amount = formatAmount(object.amount_total ?? object.amount_paid ?? object.total, object.currency);
     const id = String(object.id ?? event.id ?? "unknown");
     const receipt = `<h2>Zyvibe payment received</h2><p>Your <strong>${PLAN}</strong> payment for ${SITE} was received (${amount}).</p><p>Your placement is queued for manual editorial and link verification. ${CAP} are available, and approval is required before publication. Monthly renewal and cancellation are managed in Stripe.</p><p>Reference: ${escapeHtml(id)}</p>`;
-    await sendEmail({ to: buyer ? [buyer] : [ADMIN], subject: `[paid] ${SITE} sponsor queued`, html: receipt, replyTo: buyer });
+    const fields = customFields(object.custom_fields);
+    const targetUrl = fields.targeturl || fields.websiteurl || fields.target_url || "";
+    const validUrl = await checkUrl(targetUrl);
+    const records = await readSponsorRecords();
+    const active = records.filter((r) => r.status === "active" && r.activatedAt && Date.now() < new Date(r.activatedAt).getTime() + 30 * 86400000);
+    if (active.length < 2 || records.some((r) => r.stripeSessionId === id)) {
+      records.push({ id: crypto.randomUUID(), placement: "showcase-monthly", projectName: fields.brandoragentname || "Pending sponsor", projectUrl: targetUrl, builderName: fields.brandoragentname || "Pending", email: buyer, stripeSessionId: id, amountTotal: Number(object.amount_total ?? object.amount_paid ?? 0) || null, currency: String(object.currency || "usd"), status: validUrl.ok ? "active" : "needs_review", urlCheck: validUrl, activatedAt: validUrl.ok ? new Date().toISOString() : null, createdAt: new Date().toISOString() });
+      await writeSponsorRecords(records.slice(-200));
+    }
+    await sendEmail({ to: buyer ? [buyer] : [ADMIN], subject: `[paid] ${SITE} sponsor queued`, html: receipt, replyTo: ADMIN });
     await sendEmail({ to: [ADMIN], subject: `[paid] ${SITE} sponsor fulfillment alert`, html: `<h2>Paid sponsor fulfillment alert</h2><p>Site: ${SITE}</p><p>Plan: ${PLAN}</p><p>Amount: ${amount}</p><p>Buyer: ${escapeHtml(buyer || "not provided")}</p><p>Stripe event/object: ${escapeHtml(String(event.id))} / ${escapeHtml(id)}</p>` });
   } else if (["invoice.payment_failed", "checkout.session.expired", "customer.subscription.deleted"].includes(event.type)) {
     const id = String(object.id ?? event.id ?? "unknown");
     const title = event.type === "customer.subscription.deleted" ? "subscription canceled" : event.type === "invoice.payment_failed" ? "payment failed" : "checkout expired";
     const notice = `<h2>Zyvibe sponsor ${title}</h2><p>No paid placement was activated or renewed for ${SITE}.</p><p>Reference: ${escapeHtml(id)}</p>`;
-    if (buyer) await sendEmail({ to: [buyer], subject: `[action required] ${SITE} sponsor ${title}`, html: notice, replyTo: buyer });
+    if (buyer) await sendEmail({ to: [buyer], subject: `[action required] ${SITE} sponsor ${title}`, html: notice, replyTo: ADMIN });
     await sendEmail({ to: [ADMIN], subject: `[action required] ${SITE} sponsor ${title}`, html: `${notice}<p>Buyer: ${escapeHtml(buyer || "not provided")}</p>` });
   }
   return NextResponse.json({ received: true, event: event.type });
@@ -74,3 +85,5 @@ function formatAmount(value: unknown, currency: unknown) {
 }
 
 function escapeHtml(value: string) { return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\"/g, "&quot;").replace(/'/g, "&#39;"); }
+function customFields(fields: any[] = []) { return Object.fromEntries(fields.map((f) => [String(f.key || f.label || "").toLowerCase().replace(/[^a-z0-9]/g, ""), String(f.text?.value || f.value || "").trim()])); }
+async function checkUrl(value: string) { try { const url = new URL(value); if (url.protocol !== "https:") return { ok: false, status: null, finalUrl: null, reason: "https required" }; const response = await fetch(url, { method: "HEAD", redirect: "manual" }); return { ok: response.status >= 200 && response.status < 400, status: response.status, finalUrl: url.toString(), reason: response.status >= 200 && response.status < 400 ? "ok" : "non-2xx" }; } catch { return { ok: false, status: null, finalUrl: null, reason: "unreachable" }; } }

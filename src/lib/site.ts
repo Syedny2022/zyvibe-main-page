@@ -76,7 +76,7 @@ export type Placement = {
 };
 
 export const COMMERCIAL_PRICING = {
-  monthly: "$49/month",
+  monthly: "$49 / 30 days",
   paymentLink: "https://buy.stripe.com/3cIcN435fgg1axf1JWdZ602",
   activeCap: "2 slots max",
 } as const;
@@ -85,7 +85,7 @@ export const PLACEMENTS: Placement[] = [
   {
     id: "showcase-monthly",
     name: "Builder Showcase Sponsor",
-    duration: "Monthly",
+    duration: "30 days",
     durationDays: 30,
     priceLabel: "$49",
     amount: 4900,
@@ -94,7 +94,7 @@ export const PLACEMENTS: Placement[] = [
       "One listed builder project in the Builder Showcase with an Advertisement label and one sponsored outbound link.",
     includes: [
       "One of 2 active sponsor slots",
-      "Monthly renewal; cancel before the next billing date",
+      "One-time 30-day placement; renew only by a new checkout",
       "Manual approval and URL review before the placement goes live",
     ],
   },

@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 
 export const runtime = "edge";
 
-const TO = "syedmohnyc@gmail.com";
+const TO = "moh@zyvibe.com";
 const FROM = "Zyvibe <receipts@mail.zyvibe.com>";
 const text = (value: unknown, max: number) => String(value ?? "").trim().slice(0, max);
 

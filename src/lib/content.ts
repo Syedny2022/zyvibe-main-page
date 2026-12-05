@@ -3,6 +3,7 @@ import path from "path";
 import { GOALS, HARNESSES, goalBySlug, harnessBySlug } from "./taxonomy";
 import { placementById } from "./site";
 import { readRecords, type PlacementRecord } from "./store";
+import { readSponsorRecords } from "./sponsors";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 
@@ -136,8 +137,9 @@ export async function getShowcase(): Promise<ShowcaseItem[]> {
   const house = readDirectory<ShowcaseItem>("builder-showcase");
   let paid: ShowcaseItem[] = [];
   try {
-    const records = await readRecords<PlacementRecord>("placements.json");
-    paid = records
+    const records = (await readSponsorRecords());
+    const fallback = records.length ? records : await readRecords<PlacementRecord>("placements.json");
+    paid = fallback
       .map(activatePaidPlacement)
       .filter((item): item is ShowcaseItem => item !== null);
   } catch {

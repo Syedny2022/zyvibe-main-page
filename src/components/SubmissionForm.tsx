@@ -80,6 +80,7 @@ export function SubmissionForm({ goals, harnesses }: Props) {
       contactEmail: data.get("contactEmail"),
       consent: data.get("consent") === "on",
       website: data.get("website"),
+      inquiryType: data.get("inquiryType"),
     };
 
     try {
@@ -127,6 +128,7 @@ export function SubmissionForm({ goals, harnesses }: Props) {
   return (
     <form className="form" onSubmit={onSubmit} noValidate>
       <div className="form-grid">
+        <div className="field field-full"><label htmlFor="inquiryType">Submission type</label><select id="inquiryType" name="inquiryType" defaultValue="editorial"><option value="editorial">Free editorial workflow submission</option><option value="billing">Billing / sponsor support</option></select><p className="field-hint">Paid sponsor checkout remains separate at <a href="/promote">/promote</a>.</p></div>
         <div className="field field-full">
           <label htmlFor="title">Workflow title</label>
           <input

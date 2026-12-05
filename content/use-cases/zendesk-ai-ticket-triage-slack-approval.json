@@ -1,0 +1,46 @@
+{
+  "slug": "zendesk-ai-ticket-triage-slack-approval",
+  "title": "Zendesk Ticket Triage and Reply Drafts with Slack Review",
+  "oneLiner": "An Activepieces example labels a new Zendesk ticket, finds matching help-center content, drafts a reply, then lets a reviewer approve or edit it in Slack before sending.",
+  "goal": "workflow-orchestration",
+  "agent": "zendesk-support-triage-agent",
+  "agentName": "Zendesk Support Triage Agent",
+  "harness": "no-code-builder",
+  "role": "Customer-support teams handling written Zendesk tickets",
+  "evidence": "Documented",
+  "evidenceDetail": "Activepieces presents this as a copyable workflow example: classify a new ticket, search support articles, draft a response, and send it through a Slack approval/edit step before delivery. The article also warns that a multi-intent billing-and-cancellation request can be answered incompletely. This documents a template pattern, not an independently verified production deployment or measured outcome.",
+  "addedOn": "2026-12-05",
+  "order": 70,
+  "whatItDoes": [
+    "Triggers on a new Zendesk ticket and classifies its topic and urgency.",
+    "Searches the support knowledge base and drafts a reply grounded in the matching help articles.",
+    "Sends the draft to Slack for a person to approve or edit; the reply is sent only after approval.",
+    "The article recommends a separate rule-based hold for refunds, legal threats, and account closures so a human writes those responses."
+  ],
+  "requirements": [
+    "Zendesk API access and ticket text; the example does not handle phone calls.",
+    "A searchable support knowledge base with relevant help-center articles.",
+    "A workflow builder with a model step, Zendesk and Slack integrations, and an approval/edit action."
+  ],
+  "steps": [
+    "Trigger the workflow when a new written Zendesk ticket arrives.",
+    "Classify the ticket's topic and urgency.",
+    "Search the help center for relevant articles and draft a response from that material.",
+    "Send the draft to Slack and wait for a reviewer to approve or edit it before sending the reply.",
+    "Add deterministic human-only routing for high-impact topics such as refunds, legal threats, or account closure, as recommended by the article."
+  ],
+  "configSnippet": "New Zendesk ticket → classify urgency/topic → search help articles → draft response → Slack approve/edit → send only after approval. Add a separate rule-based hold for refunds, legal threats, and account closure.",
+  "configLabel": "Condensed workflow from Activepieces' documented example",
+  "limitations": [
+    "The article documents a template/example rather than a reported production deployment; it provides no measured accuracy or operational results.",
+    "The example works from ticket text and does not cover phone calls.",
+    "The article describes a combined billing-error and cancellation request where the model addressed only one intent; reviewers can also rubber-stamp drafts, so multi-intent handling and high-risk routing need explicit tests and controls.",
+    "The suggested high-risk hold is a separate rule-based safeguard, not an automatic capability proven by the base template."
+  ],
+  "source": {
+    "title": "AI Agent Workflow Examples: 7 Templates to Copy in 2026",
+    "url": "https://www.activepieces.com/blog/ai-agent-workflow-examples-7-templates-to-copy-2026",
+    "platform": "Activepieces blog",
+    "checkedOn": "2026-12-05"
+  }
+}

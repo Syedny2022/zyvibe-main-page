@@ -1,0 +1,43 @@
+{
+  "slug": "cybersecurity-news-automator-n8n-digest",
+  "title": "Cybersecurity News Digest Agent with n8n",
+  "oneLiner": "A builder reports an n8n workflow that pulls security feeds every six hours, drafts a briefing with a local LLM, and sends it to Discord, Telegram, Slack, and email.",
+  "goal": "research-and-data-synthesis",
+  "agent": "cybersecurity-news-automator",
+  "agentName": "Cybersecurity News Automator",
+  "harness": "no-code-builder",
+  "role": "Security analysts and developers who need a recurring digest of security advisories and news",
+  "evidence": "Reported",
+  "evidenceDetail": "Neetrox describes building and using a 20-node n8n workflow for a daily security digest, with a six-hour schedule, six feeds, a local LLM, and four delivery channels. The post frames the first version as a useful personal tool that still needed refinement before a security operations center could rely on it. This is the builder's report, not an independently verified deployment or measured result.",
+  "addedOn": "2026-12-05",
+  "order": 69,
+  "whatItDoes": [
+    "Collects updates from security feeds including The Hacker News, BleepingComputer, CISA advisories, CVE feeds, and CERT-FR; the author says the workflow connects six feeds in total.",
+    "Runs on a recurring six-hour schedule and uses a local language model to write a concise briefing.",
+    "Fans the briefing out to Discord, Telegram, Slack, and email so the builder can review a digest instead of opening many tabs."
+  ],
+  "requirements": [
+    "An n8n instance with a scheduled trigger and connectors for the selected security feeds.",
+    "A locally available language model configured for summarizing the collected feed items.",
+    "Configured delivery destinations for Discord, Telegram, Slack, and email."
+  ],
+  "steps": [
+    "Configure the n8n schedule to run every six hours.",
+    "Fetch items from the selected security news and advisory feeds.",
+    "Pass the collected items to the local LLM to draft a briefing.",
+    "Send the resulting digest to the configured Discord, Telegram, Slack, and email destinations."
+  ],
+  "configSnippet": "Reported outline: n8n schedule every 6 hours → security feeds → local LLM briefing → Discord, Telegram, Slack, and email. The source does not provide an importable workflow export.",
+  "configLabel": "Workflow outline from the builder's report",
+  "limitations": [
+    "The post's available description does not specify the exact model, all six feed URLs, node-level configuration, or a downloadable workflow export.",
+    "The author describes the first version as useful for a personal daily digest but still needing refinement before a SOC could rely on it; no accuracy, coverage, or time-saved measurements are reported.",
+    "This is a first-person account without independent verification."
+  ],
+  "source": {
+    "title": "I Thought My Cybersecurity News AI Agent Was Done",
+    "url": "https://osintteam.blog/i-thought-my-cybersecurity-news-ai-agent-was-done-4ee73dbaf416",
+    "platform": "OSINT Team Blog",
+    "checkedOn": "2026-12-05"
+  }
+}

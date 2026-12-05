@@ -1,0 +1,47 @@
+{
+  "slug": "langchain-aria-refinery-maintenance-hse-assistant",
+  "title": "Refinery Maintenance and HSE Assistant with Work-Order Safeguards",
+  "oneLiner": "LangChain's ARIA workshop builds a Python agent that retrieves refinery procedures, equipment and tank data, prepares cited job packages, and gates shutdown requests for supervisor approval.",
+  "goal": "workflow-orchestration",
+  "agent": "langchain-aria",
+  "agentName": "ARIA Refinery Maintenance and HSE Assistant",
+  "harness": "python-sdk",
+  "role": "Refinery technicians, operators, and unit supervisors; developers building maintenance assistants",
+  "evidence": "Documented",
+  "evidenceDetail": "LangChain's GitHub workshop documents ARIA as a maintenance and HSE assistant, with code for tool access, middleware, work-order operations, and a human interrupt before equipment-shutdown requests. It is a hands-on training implementation using local fixture data, not a reported refinery deployment; the source gives no production outcome measurements.",
+  "addedOn": "2026-12-05",
+  "order": 68,
+  "whatItDoes": [
+    "Answers questions from a procedure library, equipment register, and tank-status data; it is instructed to cite retrieved procedures and surface tank data-quality warnings.",
+    "For multi-procedure job-package requests, plans the work and drafts a structured package with scope, prerequisites, permits, isolation points, steps, PPE, hold points, and citations.",
+    "Creates, lists, and closes sample work orders with equipment, procedure, description, priority, and human-identity validation.",
+    "Files equipment-shutdown requests with an impact assessment and leaves them pending supervisor approval; the application does not shut equipment down."
+  ],
+  "requirements": [
+    "A Python implementation using LangGraph/DeepAgents, a tool-calling model, and the repository's procedure, equipment, and tank data.",
+    "A checkpointer for multi-turn state and approval interrupts; the workshop describes in-memory persistence for exercises and a durable checkpointer such as Postgres for deployment.",
+    "The documented production-shaped path uses the same tools over an MCP server; LangSmith is used for the workshop's tracing and evaluation modules.",
+    "The repository's example data and work-order store are local fixtures; connecting a real refinery or CMMS would require a separate production integration."
+  ],
+  "steps": [
+    "Load the procedure library, equipment register, and tank-status data behind the agent's read tools.",
+    "Resolve an equipment tag, retrieve its applicable procedures, and answer with the returned citations and any data-quality warnings.",
+    "For a job package, plan the multi-step work, gather relevant procedures, and draft the structured package with citations.",
+    "For a work-order request, validate the asset, procedure identifiers, scope, and human requester before creating or closing a sample record.",
+    "For an equipment shutdown request, require a named human requester, pause before the tool call for supervisor approval, and report the computed impact assessment."
+  ],
+  "configSnippet": "Documented pattern: build_agent(require_approval=True, checkpointer=..., scope_guard=True); use the MCP tool path and durable persistence for a production-shaped deployment. The workshop's fixture data are not a live maintenance backend.",
+  "configLabel": "Condensed workshop configuration; not production-ready by itself",
+  "limitations": [
+    "The repository explicitly uses local fixture data rather than real refinery systems, plant data, or a live maintenance-management system; work-order writes are held in a process-local store.",
+    "The workshop intentionally includes an unsafe scope-boundary gap: scope_guard is false by default, and the Module 4 fix turns it on. Do not reuse the default prompt in a safety-critical setting without the documented guard and independent validation.",
+    "The explicit approval interrupt is configured for equipment-shutdown requests; other sample work-order actions are validated in code but are not described as requiring the same human approval gate.",
+    "This is a training repository, not an independently reproduced deployment, and it reports no real-world accuracy, safety, or productivity measurements."
+  ],
+  "source": {
+    "title": "Productionizing Agents — ARIA refinery maintenance and HSE workshop",
+    "url": "https://github.com/langchain-samples/productionizing-agents/blob/main/README.md",
+    "platform": "GitHub repository",
+    "checkedOn": "2026-12-05"
+  }
+}

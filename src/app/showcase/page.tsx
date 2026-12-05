@@ -7,6 +7,7 @@ import { getShowcase } from "@/lib/content";
 import { pageOpenGraph } from "@/lib/site";
 import { breadcrumbSchema, collectionPageSchema, graph } from "@/lib/jsonld";
 
+
 const description =
   "The Zyvibe Builder Showcase: clearly labeled commercial placements for builder projects. Every item carries an Advertisement label beside it.";
 
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 // Revalidated so an activated paid placement appears without a redeploy.
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function ShowcasePage() {
   const items = await getShowcase();

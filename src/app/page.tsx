@@ -34,6 +34,7 @@ import {
 import { SITE, pageOpenGraph } from "@/lib/site";
 import { goalBySlug, harnessBySlug } from "@/lib/taxonomy";
 
+
 export const metadata: Metadata = {
   title: SITE.title,
   description: SITE.description,
@@ -46,7 +47,7 @@ export const metadata: Metadata = {
 };
 
 // Revalidated so an activated paid placement appears without a redeploy.
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 const QUEUE_SLUGS = [
   "claude-code-spec-driven-development",

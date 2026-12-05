@@ -18,7 +18,7 @@ export function PromoteCheckout({ placements }: { placements: Placement[] }) {
       <div className="aside-box" style={{ marginTop: "1rem" }}>
         <p className="aside-title label-caps">Before you pay</p>
         <ul className="aside-list">
-          <li>Monthly renewal; cancel before the next billing date.</li>
+          <li>One-time 30-day placement; renew only by a new checkout.</li>
           <li>Manual approval is required before anything goes live.</li>
           <li>Daily publishing or PR automation never overwrites an approved placement.</li>
           <li>Paid placement separate from editorial content.</li>

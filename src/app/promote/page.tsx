@@ -7,7 +7,7 @@ import { breadcrumbSchema, graph, webPageSchema } from "@/lib/jsonld";
 import { COMMERCIAL_PRICING, PLACEMENTS, pageOpenGraph } from "@/lib/site";
 
 const description =
-  "Reserve one of two labeled monthly Builder Showcase sponsor slots on zyvibe.com with self-serve Stripe Checkout and manual approval.";
+  "Reserve one of two labeled 30-day Builder Showcase sponsor slots on zyvibe.com with self-serve Stripe Checkout and manual approval.";
 
 export const metadata: Metadata = {
   title: "Advertise on Zyvibe",
@@ -44,7 +44,7 @@ export default function PromotePage() {
           </p>
           <p className="page-lead">
             Paid placement separate from editorial content. There are {COMMERCIAL_PRICING.activeCap};
-            monthly renewal and cancellation are handled by Stripe. Manual approval is required
+            this is a one-time 30-day placement; renew only by a new checkout. Manual approval is required
             before the placement goes live, and automated publishing never overwrites it.
           </p>
         </div>

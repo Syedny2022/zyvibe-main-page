@@ -131,7 +131,7 @@ export default async function HomePage() {
               <span aria-hidden="true">—</span> AI Agent Use-Case Directory
             </p>
             <p className="eyebrow-right label-caps">
-              Discover a workflow → learn how it works → find a specialist or blueprint
+              Discover a workflow → learn how it works → find a specialist
             </p>
           </div>
 

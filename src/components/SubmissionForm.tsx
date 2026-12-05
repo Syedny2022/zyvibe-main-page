@@ -147,7 +147,7 @@ export function SubmissionForm({ goals, harnesses }: Props) {
             name="sourceUrl"
             type="url"
             required
-            placeholder="https://docs.example-tool.com/agents/..."
+            placeholder="https://docs.cloudflare.com/pages/functions/"
           />
           <p className="field-hint">
             A public https link to documentation, a repository, or a creator write-up. Links to a

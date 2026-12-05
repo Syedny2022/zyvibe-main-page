@@ -30,21 +30,30 @@ export async function POST(request: Request) {
   if (paid) {
     const amount = formatAmount(object.amount_total ?? object.amount_paid ?? object.total, object.currency);
     const id = String(object.id ?? event.id ?? "unknown");
-    const receipt = `<h2>Zyvibe payment received</h2><p>Your <strong>${PLAN}</strong> payment for ${SITE} was received (${amount}).</p><p>Your placement is queued for manual editorial and link verification. ${CAP} are available, and approval is required before publication. Monthly renewal and cancellation are managed in Stripe.</p><p>Reference: ${escapeHtml(id)}</p>`;
+    const receipt = `<h2>Zyvibe payment received</h2><p>Your <strong>${PLAN}</strong> payment for ${SITE} was received (${amount}).</p><p>Your placement is queued for manual editorial and link verification. ${CAP} are available, and approval is required before publication. This is a one-time 30-day placement with no auto-renewal.</p><p>Reference: ${escapeHtml(id)}</p>`;
     const fields = customFields(object.custom_fields);
     const targetUrl = fields.targeturl || fields.websiteurl || fields.target_url || "";
     const validUrl = await checkUrl(targetUrl);
     const records = await readSponsorRecords();
-    const active = records.filter((r) => r.status === "active" && r.activatedAt && Date.now() < new Date(r.activatedAt).getTime() + 30 * 86400000);
-    if (active.length < 2 || records.some((r) => r.projectUrl === targetUrl || r.stripeSessionId === id)) {
-      const existing = records.find((r) => r.projectUrl === targetUrl && r.status === "active");
-      const start = existing?.activatedAt ? new Date(existing.activatedAt) : new Date();
-      const expiresAt = new Date(Math.max(Date.now(), start.getTime()) + 30 * 86400000).toISOString();
-      records.push({ id: crypto.randomUUID(), placement: "showcase-30-day", projectName: fields.brandoragentname || "Pending sponsor", projectUrl: targetUrl, builderName: fields.brandoragentname || "Pending", email: buyer, stripeSessionId: id, amountTotal: Number(object.amount_total ?? object.amount_paid ?? 0) || null, currency: String(object.currency || "usd"), status: validUrl.ok ? "active" : "needs_review", urlCheck: validUrl, activatedAt: validUrl.ok ? new Date().toISOString() : null, expiresAt, createdAt: new Date().toISOString() });
+    const active = records.filter((r) => r.status === "active" && r.expiresAt && Date.now() < new Date(r.expiresAt).getTime());
+    const existingIndex = records.findIndex((r) => r.projectUrl === targetUrl && r.status === "active" && r.expiresAt && Date.now() < new Date(r.expiresAt).getTime());
+    const capacityAvailable = active.length < 2 || existingIndex >= 0;
+    if (!validUrl.ok || !capacityAvailable) {
+      await sendEmail({ to: [ADMIN], subject: `[review required] ${SITE} sponsor quarantined`, html: `<h2>Sponsor checkout quarantined</h2><p>No active placement was created. Reason: ${escapeHtml(!validUrl.ok ? "invalid or unreachable URL" : "active slot cap reached")}</p><p>Buyer: ${escapeHtml(buyer || "not provided")}</p><p>Target: ${escapeHtml(targetUrl || "not provided")}</p><p>Reference: ${escapeHtml(id)}</p>` });
+    } else if (existingIndex >= 0) {
+      const existing = records[existingIndex];
+      const expiresAt = new Date(Math.max(Date.now(), new Date(existing.expiresAt || 0).getTime()) + 30 * 86400000).toISOString();
+      records[existingIndex] = { ...existing, stripeSessionId: id, amountTotal: Number(object.amount_total ?? object.amount_paid ?? 0) || null, expiresAt };
       await writeSponsorRecords(records.slice(-200));
+      await sendEmail({ to: buyer ? [buyer] : [ADMIN], subject: `[paid] ${SITE} sponsor renewed`, html: receipt, replyTo: ADMIN });
+      await sendEmail({ to: [ADMIN], subject: `[paid] ${SITE} sponsor renewal alert`, html: `<h2>Paid sponsor renewal</h2><p>Site: ${SITE}</p><p>Buyer: ${escapeHtml(buyer || "not provided")}</p><p>Stripe object: ${escapeHtml(id)}</p>` });
+    } else {
+      const expiresAt = new Date(Date.now() + 30 * 86400000).toISOString();
+      records.push({ id: crypto.randomUUID(), placement: "showcase-30-day", projectName: fields.toolbrandname || fields.brandoragentname || "Pending sponsor", projectUrl: targetUrl, builderName: fields.toolbrandname || fields.brandoragentname || "Pending", email: buyer, stripeSessionId: id, amountTotal: Number(object.amount_total ?? object.amount_paid ?? 0) || null, currency: String(object.currency || "usd"), status: "active", urlCheck: validUrl, activatedAt: new Date().toISOString(), expiresAt, createdAt: new Date().toISOString() });
+      await writeSponsorRecords(records.slice(-200));
+      await sendEmail({ to: buyer ? [buyer] : [ADMIN], subject: `[paid] ${SITE} sponsor queued`, html: receipt, replyTo: ADMIN });
+      await sendEmail({ to: [ADMIN], subject: `[paid] ${SITE} sponsor fulfillment alert`, html: `<h2>Paid sponsor fulfillment alert</h2><p>Site: ${SITE}</p><p>Plan: ${PLAN}</p><p>Amount: ${amount}</p><p>Buyer: ${escapeHtml(buyer || "not provided")}</p><p>Stripe event/object: ${escapeHtml(String(event.id))} / ${escapeHtml(id)}</p>` });
     }
-    await sendEmail({ to: buyer ? [buyer] : [ADMIN], subject: `[paid] ${SITE} sponsor queued`, html: receipt, replyTo: ADMIN });
-    await sendEmail({ to: [ADMIN], subject: `[paid] ${SITE} sponsor fulfillment alert`, html: `<h2>Paid sponsor fulfillment alert</h2><p>Site: ${SITE}</p><p>Plan: ${PLAN}</p><p>Amount: ${amount}</p><p>Buyer: ${escapeHtml(buyer || "not provided")}</p><p>Stripe event/object: ${escapeHtml(String(event.id))} / ${escapeHtml(id)}</p>` });
   } else if (["invoice.payment_failed", "payment_intent.payment_failed", "checkout.session.expired", "customer.subscription.deleted"].includes(event.type)) {
     const id = String(object.id ?? event.id ?? "unknown");
     const title = event.type === "customer.subscription.deleted" ? "subscription canceled" : event.type === "invoice.payment_failed" ? "payment failed" : "checkout expired";

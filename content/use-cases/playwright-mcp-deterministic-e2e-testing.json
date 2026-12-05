@@ -25,7 +25,7 @@
     "Agent interacts via accessibility tree refs",
     "Save recorded flow as `.spec.ts` test."
   ],
-  "configSnippet": "\"Open https://example.com/login, test invalid password error states, and generate a Playwright TypeScript test file.\"",
+  "configSnippet": "\"Open https://playwright.dev/, verify the navigation and accessibility tree, and generate a Playwright TypeScript test file.\"",
   "configLabel": "Command or prompt pattern",
   "limitations": [
     "Canvas-heavy WebGL apps without semantic DOM/accessibility nodes require fallback coordinate actions."

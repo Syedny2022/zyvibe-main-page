@@ -228,11 +228,6 @@ export default async function UseCasePage({ params }: { params: Promise<Params> 
                     </a>
                   </li>
                   <li>
-                    <a href="https://zyvibe.me" rel="noopener">
-                      Browse blueprints
-                    </a>
-                  </li>
-                  <li>
                     <Link href="/playbooks">Solo Builder Playbooks</Link>
                   </li>
                 </ul>
@@ -242,15 +237,10 @@ export default async function UseCasePage({ params }: { params: Promise<Params> 
                 <div className="aside-box">
                   <p className="aside-title label-caps">Multi-agent setup?</p>
                   <p>
-                    This workflow coordinates several steps or agents. Browse a blueprint for the
-                    scaffolding, or hire a remote specialist to wire it up.
+                    This workflow coordinates several steps or agents. Use the playbooks for
+                    scaffolding or find a specialist to wire it up.
                   </p>
                   <ul className="aside-links">
-                    <li>
-                      <a href="https://zyvibe.me" rel="noopener">
-                        Browse blueprints
-                      </a>
-                    </li>
                     <li>
                       <a href="https://seo.zyvibe.com" rel="noopener">
                         Find a specialist

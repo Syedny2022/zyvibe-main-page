@@ -17,9 +17,9 @@ const BRIDGES = [
   },
   {
     domain: "zyvibe.me",
-    eyebrow: "Moh & blueprints",
-    title: "Explore projects and blueprints",
-    body: "Moh's engineering portfolio, implementation notes, and reusable workflow resources behind the Zyvibe ecosystem, with license and support terms stated on each product.",
+    eyebrow: "Founder projects",
+    title: "Explore Moh's projects",
+    body: "Moh's engineering portfolio and implementation notes behind the Zyvibe ecosystem.",
     cta: "Explore Projects",
     href: "https://zyvibe.me",
   },

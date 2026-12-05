@@ -1,5 +1,0 @@
-[
-  {"slug":"ai-agent-launch","title":"AI Agent Launch Blueprint","summary":"Ship a documented agent workflow with evaluation, observability, and a reviewable public demo.","tags":["AI engineering","launch"]},
-  {"slug":"seo-observability","title":"SEO Observability Blueprint","summary":"Track search visibility, crawl health, and AI answer presence with a lightweight recurring check.","tags":["SEO","observability"]},
-  {"slug":"browser-automation","title":"Browser Automation Blueprint","summary":"Design deterministic browser tasks with explicit waits, screenshots, and failure evidence.","tags":["browser use","testing"]}
-]

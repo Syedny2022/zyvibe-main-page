@@ -1,0 +1,47 @@
+{
+  "slug": "hyperprobe-live-production-debugging",
+  "title": "Diagnose Production Incidents with Live MCP Probes",
+  "oneLiner": "A coding agent uses MCP to place temporary, bounded read-only probes in a running service, waits for matching traffic to capture live context, then returns an evidence-backed RCA and a proposed fix for human approval.",
+  "goal": "testing-and-qa",
+  "agent": "hyperprobe-live-debugging",
+  "agentName": "HyperProbe Live Debugging Agent",
+  "harness": "api-service",
+  "role": "On-call engineers investigating failures that logs or traces do not explain.",
+  "evidence": "Provider-Supplied Claim",
+  "evidenceDetail": "HyperProbe's founders describe the workflow in their Show HN post; the provider's documentation describes bounded, read-only probe capture and an evidence-backed root-cause analysis. These are provider descriptions, not an independent test or performance evaluation. Documentation: https://docs.hyperprobe.co/how-it-works and https://docs.hyperprobe.co/ai-native/mcp-server.",
+  "addedOn": "2026-12-06",
+  "order": 71,
+  "whatItDoes": [
+    "The coding agent inspects source code and incident context, checks the deployed commit and environment, and forms hypotheses about the failure.",
+    "Through HyperProbe's MCP server, it places temporary, bounded, read-only probes at relevant points in the running service.",
+    "When matching live traffic reaches a probe, HyperProbe captures local runtime context such as variables and call stacks; the provider says sensitive values are sanitized in-process.",
+    "The agent correlates captured evidence and returns a Confirmed, Probable, or Inconclusive root-cause analysis with evidence and limitations.",
+    "It can propose a minimal code change and regression tests for a human to review and approve."
+  ],
+  "requirements": [
+    "A coding agent with access to the relevant repository and a workspace-level HyperProbe MCP configuration.",
+    "HyperProbe instrumentation for a supported running service (the provider lists Node.js, Java, Python, and Go).",
+    "Relevant source maps or debug symbols may be needed to map captured runtime locations back to source code.",
+    "The issue must generate matching live traffic through the instrumented path for a probe to observe it."
+  ],
+  "steps": [
+    "Connect the coding agent to HyperProbe through MCP and provide the incident symptom and relevant service context.",
+    "Let the agent inspect code and deployment details, then choose a likely code path for a probe.",
+    "Set bounded capture limits, place the read-only probe, and wait for matching live traffic; review the returned evidence.",
+    "Review the RCA and any proposed patch or tests before changing application code."
+  ],
+  "configSnippet": "MCP connection: HyperProbe server + repository-aware coding agent. Instrument the target service; configure probe time, hit, and payload bounds. Workflow: inspect → probe → wait for matching traffic → evidence-backed RCA → human-reviewed fix.",
+  "configLabel": "Documented MCP workflow",
+  "limitations": [
+    "A probe cannot return incident evidence until matching live traffic reaches the instrumented path; the documentation says the agent waits rather than guessing.",
+    "Probe capture is bounded by configured hit, time, and payload limits; source mapping can require source maps or debug symbols.",
+    "The probes are described as read-only; code changes are proposals for approval, not automatic production edits.",
+    "The cited sources do not provide independent accuracy or performance measurements."
+  ],
+  "source": {
+    "title": "Show HN: HyperProbe — production debugging for coding agents",
+    "url": "https://news.ycombinator.com/item?id=49185389",
+    "platform": "Hacker News Show HN",
+    "checkedOn": "2026-12-06"
+  }
+}

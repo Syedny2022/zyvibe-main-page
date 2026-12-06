@@ -1,0 +1,45 @@
+{
+  "slug": "mastra-factory-repository-issue-pipeline",
+  "title": "Triage Repository Issues Through an Agentic Factory",
+  "oneLiner": "Mastra describes its Factory as an issue-to-pull-request workflow that plans and implements repository changes in sandboxes, with staged review and human steering based on task risk.",
+  "goal": "code-and-repo-automation",
+  "agent": "mastra-factory",
+  "agentName": "Mastra Factory",
+  "harness": "cloud-agent",
+  "role": "Maintainers of active software repositories coordinating issue triage, implementation, and pull-request review.",
+  "evidence": "Provider-Supplied Claim",
+  "evidenceDetail": "The Mastra team describes its own Factory workflow in a Show HN post and reports 238 Factory PRs opened and merged in the prior week alongside 630 human PRs; those counts are self-reported, not independently verified. The public template README documents repository issue intake, model and sandbox configuration, and the issue-to-PR flow: https://github.com/mastra-ai/template-factory/blob/main/README.md.",
+  "addedOn": "2026-12-06",
+  "order": 73,
+  "whatItDoes": [
+    "Collects work from connected GitHub issues, with Linear or Jira also available as configured issue sources; Slack can be used to start sessions.",
+    "Moves agent work through stages such as triage, planning, implementation, and review, using repository context and persistent session information.",
+    "Runs coding work in a configured sandbox and hands back a reviewable pull request.",
+    "The Mastra team says it automates more low-risk, simple work while keeping more human oversight for high-risk or complex changes."
+  ],
+  "requirements": [
+    "A Factory server, a PostgreSQL database with pgvector, a configured model provider, and a selected sandbox; the template supports Mastra platform services or self-hosting.",
+    "GitHub repository access and enabled issue intake for the repository; Linear, Jira, and Slack are optional integrations.",
+    "The server's model and integration credentials, with encrypted storage configured for saved integration secrets."
+  ],
+  "steps": [
+    "Scaffold or deploy the Factory server and configure its database, model provider, and sandbox.",
+    "Connect the target repository and enable GitHub issue intake; optionally connect Linear, Jira, or Slack.",
+    "Select an issue and follow the agent's investigation and plan before allowing implementation in the sandbox.",
+    "Review the resulting changes and pull request, adding human approval or direction where the task's risk requires it."
+  ],
+  "configSnippet": "Issue intake → triage → plan → sandbox implementation → reviewable pull request. Configure repository access, model provider, PostgreSQL/pgvector, and a sandbox; add Slack only if needed.",
+  "configLabel": "Factory workflow and deployment requirements",
+  "limitations": [
+    "The default template requires PostgreSQL with pgvector and a working model provider and sandbox; Slack is not enabled without its app credentials.",
+    "The HN discussion describes Mastra Code as the default coding harness and other harness integrations as planned at the time of the post.",
+    "Reported PR counts are the team's own figures and are not independently audited; the sources do not establish quality or success rates.",
+    "A reviewable PR is an output, not a guarantee that arbitrary changes should be merged without human review."
+  ],
+  "source": {
+    "title": "Show HN: Mastra Factory — an agentic Kanban board for coding agents",
+    "url": "https://news.ycombinator.com/item?id=50548660",
+    "platform": "Hacker News Show HN",
+    "checkedOn": "2026-12-06"
+  }
+}

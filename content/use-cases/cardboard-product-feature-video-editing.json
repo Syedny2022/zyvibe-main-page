@@ -1,0 +1,44 @@
+{
+  "slug": "cardboard-product-feature-video-editing",
+  "title": "Make Product and Feature Videos from Raw Footage",
+  "oneLiner": "A creator prompts Cardboard to assemble raw footage into a first-cut product demo or feature-update video, then reviews and refines the timeline before export.",
+  "goal": "workflow-orchestration",
+  "agent": "cardboard-ai-editor",
+  "agentName": "Cardboard AI Video Editor",
+  "harness": "desktop-app",
+  "role": "Product marketers and creators turning screen recordings and other footage into demo or feature-update videos.",
+  "evidence": "Provider-Supplied Claim",
+  "evidenceDetail": "Cardboard's founders describe natural-language editing in their Launch HN post; a commenter says their company uses it for feature-update videos. Cardboard's product-demo guide documents media and callout review steps. This is not an independent quality evaluation and the sources report no measured outcomes. Guide: https://www.cardboard.ai/recipes/guides/product-demo-video.",
+  "addedOn": "2026-12-06",
+  "order": 72,
+  "whatItDoes": [
+    "Accepts supplied footage and a natural-language brief for a product demo, recap, or feature-update video.",
+    "Builds a first-draft editing timeline that the creator can refine through the editor.",
+    "The product-demo recipe recommends timing callouts to visible feature actions and checking audio, spelling, and the closing call to action before export."
+  ],
+  "requirements": [
+    "A Cardboard web or Mac app project and source footage; available recipes have different media requirements and platform availability.",
+    "For software demos, readable screen recordings of the product in use; some recipes also accept screenshots.",
+    "A clear, verified product benefit and claims, plus a logo or narration if the selected recipe requires them."
+  ],
+  "steps": [
+    "Choose one product benefit and capture footage that visibly demonstrates it.",
+    "Select a recipe that fits the available media and prompt Cardboard to make a product or feature demo from the footage.",
+    "Review the generated timeline; align callouts with the demonstrated actions and check readability, spelling, audio, and the final next step.",
+    "Refine the edit and export it from the editor."
+  ],
+  "configSnippet": "Make a product demo for [product] showing how it solves [problem]. Demonstrate [features] using the supplied footage. Time each callout to the matching action, use only these verified claims: [claims], and end with [next step].",
+  "configLabel": "Product-demo prompt from Cardboard's recipe guide",
+  "limitations": [
+    "Cardboard's founders say judging whether an edit looks good or engaging is difficult to automate, so a person should review the result.",
+    "Recipes differ in input media and availability on web and Mac; check the chosen recipe before preparing assets.",
+    "The founders said in the launch post that video understanding uses cloud VLMs and traditional ML; the workflow should not be treated as fully local.",
+    "The cited sources do not provide independent quality or productivity measurements."
+  ],
+  "source": {
+    "title": "Launch HN: Cardboard — agentic video editor",
+    "url": "https://news.ycombinator.com/item?id=47170174",
+    "platform": "Hacker News Launch HN",
+    "checkedOn": "2026-12-06"
+  }
+}

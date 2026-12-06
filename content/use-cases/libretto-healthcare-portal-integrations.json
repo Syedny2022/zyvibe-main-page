@@ -1,0 +1,45 @@
+{
+  "slug": "libretto-healthcare-portal-integrations",
+  "title": "Maintain EHR and Payer Portal Integrations with a Coding Agent",
+  "oneLiner": "Saffron Health says it built Libretto to maintain healthcare web integrations: a coding agent observes portal workflows, generates reusable scripts, and can reproduce and repair a broken eligibility-check automation.",
+  "goal": "browser-and-computer-use",
+  "agent": "libretto-healthcare-portal-automation",
+  "agentName": "Libretto Healthcare Integration Agent",
+  "harness": "terminal-cli",
+  "role": "Healthcare integration engineers maintaining workflows across EHR and payer portals.",
+  "evidence": "Provider-Supplied Claim",
+  "evidenceDetail": "The Libretto authors say Saffron Health built the toolkit to maintain its healthcare-software integrations and describe a year of work in the Show HN discussion. The public README includes example prompts for retrieving a patient's primary insurance ID from eClinicalWorks using name and date of birth, and fixing a broken Availity eligibility-check script. The examples and deployment claims are first-party, not independently audited. README: https://github.com/cashew-labs/libretto/blob/main/README.md#use-cases.",
+  "addedOn": "2026-12-06",
+  "order": 74,
+  "whatItDoes": [
+    "Gives a coding agent a live browser to inspect EHR and payer portals, capture network traffic, record user actions, and build reusable Playwright workflows.",
+    "Supports converting a browser workflow to direct network requests when the observed API can be used safely.",
+    "Example tasks include retrieving a patient's primary insurance ID from eClinicalWorks using patient name and date of birth, and repairing a broken Availity eligibility-check script.",
+    "When a script fails, the agent can reproduce the failure against the live page, inspect it, and update the workflow; the founders describe using a runtime agent selectively for portal popups."
+  ],
+  "requirements": [
+    "A Node.js/npm project with Libretto installed; `npx libretto setup` installs its agent skills and Chromium browser unless browser installation is skipped.",
+    "A coding agent configured to use the Libretto skill and an authorized, logged-in session for the relevant EHR or payer portal.",
+    "A project-specific TypeScript workflow and the patient or transaction context required by that workflow."
+  ],
+  "steps": [
+    "Install Libretto in the integration project and run its setup command to install skills and Chromium.",
+    "Use the coding agent to inspect the portal or record a user-performed workflow; capture relevant network traffic where useful.",
+    "Generate a reusable Playwright script, or convert it to direct network requests only after reviewing whether that approach is safe.",
+    "Run the workflow with the Libretto CLI; if it fails, reproduce the issue against the live page, inspect the state, and repair the script."
+  ],
+  "configSnippet": "npm install libretto\nnpx libretto setup\nnpx libretto run ./eligibility.ts --headless",
+  "configLabel": "Libretto CLI quickstart pattern",
+  "limitations": [
+    "The project describes itself as early-stage and warns that APIs may change before version 1.0; it recommends pinning production versions.",
+    "Portal-specific UI selectors and network behavior can change, so workflows may require debugging and repair.",
+    "The sources do not establish HIPAA or other compliance approval for processing protected health information; confirm authorization and privacy controls before applying it to patient data.",
+    "The cited deployment and workflow descriptions are first-party reports, not independent reliability or performance evaluations."
+  ],
+  "source": {
+    "title": "Show HN: Libretto — coding-agent toolkit for healthcare integrations",
+    "url": "https://news.ycombinator.com/item?id=47780971",
+    "platform": "Hacker News Show HN",
+    "checkedOn": "2026-12-06"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "slug": "evergreen-opt-in-pr-greenkeeping",
+  "title": "Keep Opt-In Pull Requests Green and Mergeable",
+  "oneLiner": "Evergreen uses a GitHub Agentic Workflow to diagnose CI or merge blockers on explicitly selected pull requests and apply verified fixes to the PR branch without directly merging or writing to the base branch.",
+  "goal": "code-and-repo-automation",
+  "agent": "evergreen",
+  "agentName": "Evergreen PR Gardener",
+  "harness": "cloud-agent",
+  "role": "Maintainers who want selected pull requests kept green and mergeable under repository-specific rules",
+  "evidence": "Documented",
+  "evidenceDetail": "The current Evergreen README and workflow document installation, opt-in targeting, safety gates, and verified branch writes. The GitHub Agentic Workflows ecosystem spotlight describes it as early-stage; no independent production run evidence was found. README: https://github.com/githubnext/evergreen",
+  "addedOn": "2026-12-07",
+  "order": 77,
+  "whatItDoes": [
+    "An installer reads repository guidance, workflows, settings, and the last 50 closed pull requests, infers mergeability policy for maintainer confirmation, then prepares an installation pull request.",
+    "After installation, the scheduled or manually dispatched workflow selects an eligible pull request carrying the `evergreen` label and runs deterministic preflight checks before checking out the PR head.",
+    "When work is needed, it diagnoses CI or merge blockers and may apply verified safe-output changes such as PR-branch commits, labels, comments, or CI activation. It does not directly merge or write to the base branch."
+  ],
+  "requirements": [
+    "GitHub Actions and GitHub Agentic Workflows configured for the target repository",
+    "Repository-specific merge policy and CI gates, plus an explicit `evergreen` label on each PR to opt it in",
+    "Trusted approval before executing public or fork PR code; a scoped token may be needed when automation must trigger CI"
+  ],
+  "steps": [
+    "Run the Evergreen installer, review the inferred repository policy, and review the installation pull request it creates.",
+    "After installation, add the `evergreen` label only to pull requests the workflow should maintain.",
+    "Let the schedule run or dispatch manually; review verified branch changes and any reported blocker or failure."
+  ],
+  "configSnippet": "Scope: one eligible PR with the `evergreen` label; triggers: schedule or manual dispatch; preflight: labels, configured CI gates, active lease, and current head SHA; safe writes: verified PR-branch changes only, no direct merge or base-branch write.",
+  "configLabel": "Opt-in scope and safety boundaries",
+  "limitations": [
+    "The project is early-stage and the available sources document the intended workflow rather than independently verified operating results.",
+    "It can stop when the PR head changes, quota or logs/tools are unavailable, a patch fails, or a push is rejected; public and fork PRs need trusted approval before code execution.",
+    "It does not directly merge PRs, but making a PR green could allow GitHub to auto-merge it if repository auto-merge is already enabled. Installation may also require maintainer-approved labels, secrets, or settings changes."
+  ],
+  "source": {
+    "title": "Evergreen Agentic Workflow — PR Gardener",
+    "url": "https://github.com/githubnext/evergreen/blob/main/workflows/evergreen.md",
+    "platform": "GitHub repository documentation",
+    "checkedOn": "2026-12-07"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "slug": "github-test-quality-sentinel-pr-review",
+  "title": "Review Behavioral Test Quality on Pull Requests",
+  "oneLiner": "A GitHub PR agent assesses changed Go and JavaScript tests for behavioral coverage and design quality, posts a report, and can submit an approve or request-changes review.",
+  "goal": "testing-and-qa",
+  "agent": "github-test-quality-sentinel",
+  "agentName": "GitHub Test Quality Sentinel",
+  "harness": "cloud-agent",
+  "role": "Engineering teams reviewing Go or JavaScript test changes before merge",
+  "evidence": "Reported",
+  "evidenceDetail": "GitHub Agentic Workflows' Oct. 21, 2026 report describes actual Test Quality Sentinel runs with mixed outcomes, including failures. The workflow source details its rubric and review outputs. This is externally reported evidence, not independently reproduced. Workflow: https://github.com/github/gh-aw/blob/main/.github/workflows/test-quality-sentinel.md",
+  "addedOn": "2026-12-07",
+  "order": 76,
+  "whatItDoes": [
+    "Runs when a pull request is ready for review or when `/review` is requested; scope is changed Go `*_test.go` and JavaScript `*.test.js`/`*.test.cjs` tests.",
+    "Uses prefetched PR metadata, signatures, structural statistics, and line counts to assess behavioral contracts, implementation-detail tests, edge cases, duplication, and test-size inflation; analyzes at most 50 tests and discloses sampling.",
+    "Posts one structured comment and submits one review event. A hard violation or an implementation-test share above 30% triggers REQUEST_CHANGES; clean behavioral tests can receive APPROVE. It does not edit code."
+  ],
+  "requirements": [
+    "GitHub Actions with GitHub Agentic Workflows compiled and enabled",
+    "A pull request with changed Go or JavaScript tests and permissions to read PR data and submit a review and comment",
+    "A current, complete prefetch of PR metadata and test evidence; the workflow caps the test diff input at 40 KB"
+  ],
+  "steps": [
+    "Install and compile the Test Quality Sentinel workflow with its ready-for-review and `/review` triggers.",
+    "On a supported pull request, let the workflow validate the head SHA and prefetch test metadata and statistics.",
+    "Review its comment and submitted verdict; when required evidence is missing, stale, or truncated, the workflow reports an incomplete review instead of approving."
+  ],
+  "configSnippet": "Triggers: pull_request ready_for_review or `/review`; supported tests: Go `*_test.go`, JavaScript `*.test.js`/`*.test.cjs`; maximum: 50 tests; REQUEST_CHANGES for hard violations or implementation-test ratio >30%; one comment and one review event.",
+  "configLabel": "PR trigger and review rubric",
+  "limitations": [
+    "The workflow supports Go and JavaScript test files only, analyzes at most 50 tests, and stops when required evidence is missing, stale, or truncated; test-diff input is capped at 40 KB.",
+    "The model receives extracted signatures and structural statistics rather than raw diff hunks, which limits direct inspection of test code.",
+    "It can change the PR review state by submitting APPROVE or REQUEST_CHANGES, although it does not edit code. The source report includes failures, so successful operation is not guaranteed."
+  ],
+  "source": {
+    "title": "Agent of the Day — Test Quality Sentinel",
+    "url": "https://github.github.com/gh-aw/blog/2026-10-21-agent-of-the-day/",
+    "platform": "GitHub Agentic Workflows blog",
+    "checkedOn": "2026-12-07"
+  }
+}

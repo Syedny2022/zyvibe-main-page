@@ -1,0 +1,42 @@
+{
+  "slug": "github-architecture-guardian-daily-structure-checks",
+  "title": "Detect Code-Structure Drift in Daily Go and JavaScript Changes",
+  "oneLiner": "A scheduled GitHub agent checks recently changed Go and JavaScript files against structural thresholds, then creates a single issue when it finds violations; otherwise it no-ops.",
+  "goal": "testing-and-qa",
+  "agent": "github-architecture-guardian",
+  "agentName": "GitHub Architecture Guardian",
+  "harness": "cloud-agent",
+  "role": "Maintainers who want routine structural checks on newly changed source code",
+  "evidence": "Reported",
+  "evidenceDetail": "GitHub Agentic Workflows' Nov. 9, 2026 report links a successful run that created no issue or PR. The current workflow file documents that findings can create one structured issue and that source code is not edited. This is a reported example, not independently reproduced. Workflow: https://github.com/github/gh-aw/blob/main/.github/workflows/architecture-guardian.md",
+  "addedOn": "2026-12-07",
+  "order": 75,
+  "whatItDoes": [
+    "Runs on weekdays around 14:00 UTC or by manual dispatch, examining eligible Go and JavaScript/CJS/MJS files changed in the previous 24 hours; test and vendor paths are excluded.",
+    "Compares collected metrics with defaults of 500 lines for a file warning, 1,000 lines for a blocker, 80 lines for Go functions, and 10 exports; `.architecture.yml` can override these thresholds. Go import cycles are also checked.",
+    "No-ops when there are no eligible changes or no violations; otherwise creates at most one structured GitHub issue, skipping when a matching issue is already open. It does not edit source code."
+  ],
+  "requirements": [
+    "GitHub Actions with GitHub Agentic Workflows compiled and enabled",
+    "A repository with Go and/or JavaScript source changes; this workflow only checks files changed in the previous 24 hours",
+    "Configured Copilot-request and safe-output permissions for the agent and issue report; optional `.architecture.yml` threshold overrides"
+  ],
+  "steps": [
+    "Install or adapt the Architecture Guardian workflow and compile it with GitHub Agentic Workflows.",
+    "Optionally set file, function, and export thresholds in `.architecture.yml`.",
+    "Let the weekday schedule run or dispatch it manually; review the resulting issue, or the no-op when there are no findings."
+  ],
+  "configSnippet": "Schedule: weekdays around 14:00 UTC; scope: Go and JS/CJS/MJS files changed in the last 24 hours; defaults: file warning 500 lines / blocker 1,000, Go function 80, exports 10; output: no-op or one issue.",
+  "configLabel": "Workflow scope and default thresholds",
+  "limitations": [
+    "This is a rolling 24-hour changed-file check, not a full-repository architecture audit.",
+    "The workflow checks Go import cycles. Although its description includes JavaScript function sizes, the current pre-step records JavaScript function declaration locations rather than computed lengths, so JavaScript function-size detection may be incomplete.",
+    "A finding can create a GitHub issue, but the workflow does not change code. The linked run is one reported example, not a reliability or performance guarantee."
+  ],
+  "source": {
+    "title": "Agent of the Day — Architecture Guardian",
+    "url": "https://github.github.com/gh-aw/blog/2026-11-09-agent-of-the-day/",
+    "platform": "GitHub Agentic Workflows blog",
+    "checkedOn": "2026-12-07"
+  }
+}

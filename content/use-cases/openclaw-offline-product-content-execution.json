@@ -1,0 +1,43 @@
+{
+  "slug": "openclaw-offline-product-content-execution",
+  "title": "Run Product and Content Tasks While a Founder Is Offline",
+  "oneLiner": "A Show HN author reports using OpenClaw with persistent memory, a job description, scheduled tool access, and Telegram updates to work on product and publishing tasks while the owner was away.",
+  "goal": "workflow-orchestration",
+  "agent": "openclaw",
+  "agentName": "OpenClaw",
+  "harness": "self-hosted-assistant",
+  "role": "Solo founders with repeatable product and content work",
+  "evidence": "Reported",
+  "evidenceDetail": "In a Show HN post, the author says an OpenClaw assistant on a personal Mac mini ran during a flight and produced two landing pages, five blog posts, and a live Stripe payment link, then sent a Telegram recap. The linked author guide describes identity and memory files, scheduled tasks, and tool access. This is a self-reported, promotional example, not independently verified.",
+  "addedOn": "2026-12-08",
+  "order": 79,
+  "whatItDoes": [
+    "Keeps project context and a standing job description across sessions, then uses scheduled tasks and connected tools to work while the owner is offline.",
+    "The author reports that one flight-time run created two product landing pages, wrote five blog posts, set up a live Stripe payment link, and sent a summary through Telegram.",
+    "The accompanying guide describes an OpenClaw setup with identity files (`SOUL.md`, `USER.md`, and `JOB.md`), memory logs, cron tasks, and browser, terminal, file, and messaging tools."
+  ],
+  "requirements": [
+    "OpenClaw running on a personal Mac mini in the reported example; the linked guide describes Mac or Linux support and says Windows is not supported",
+    "Claude as the underlying model in the Show HN setup",
+    "Persistent identity, user/project memory, and job-description files; scheduled tasks; connected tools; and Telegram for reports"
+  ],
+  "steps": [
+    "Install OpenClaw on a supported personal machine and connect the chosen model and Telegram.",
+    "Create persistent identity, user/project context, and job-description files so the assistant has standing instructions across sessions.",
+    "Configure scheduled tasks and grant the specific browser, terminal, file, email, or API tools the job requires.",
+    "Have the assistant report completed work or exceptions through Telegram while the owner is away."
+  ],
+  "configSnippet": "OpenClaw on a personal machine + Claude; `SOUL.md` / `USER.md` / `JOB.md`; persistent memory; cron; scoped browser/terminal/files/API tools; Telegram status updates.",
+  "configLabel": "Reported self-hosted assistant setup",
+  "limitations": [
+    "The reported flight-time outcome has no independent logs or verification in the sources; the Show HN post links to the author's paid setup guide.",
+    "The sources do not explain approval gates for consequential live actions such as creating a payment link or publishing content; do not infer that unattended changes are safe by default.",
+    "The source's task list is an individual report, not a reliability or cost benchmark."
+  ],
+  "source": {
+    "title": "Show HN: AI agent that works autonomously while I'm offline",
+    "url": "https://news.ycombinator.com/item?id=47213594",
+    "platform": "Hacker News Show HN",
+    "checkedOn": "2026-12-08"
+  }
+}

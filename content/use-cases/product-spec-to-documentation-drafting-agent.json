@@ -1,0 +1,42 @@
+{
+  "slug": "product-spec-to-documentation-drafting-agent",
+  "title": "Draft API and User Documentation from Product Specs",
+  "oneLiner": "A founder reports a custom agent turns product specification notes into structured documentation, API references, and user guides, with a human editing the draft before use.",
+  "goal": "seo-and-content-ops",
+  "agent": "product-documentation-drafter",
+  "agentName": "Author-Built Documentation Drafting Agent",
+  "harness": "cloud-agent",
+  "role": "Product teams preparing engineering and user-facing documentation from product specifications",
+  "evidence": "Reported",
+  "evidenceDetail": "In a public Hashnode article, the author describes this as one of six product-development agents and says the workflow turns spec notes into structured docs, API references, and user guides. The author reports about two hours of setup and roughly ten minutes of editing rather than ninety minutes drafting from scratch; this is a self-reported account, not independently verified.",
+  "addedOn": "2026-12-08",
+  "order": 80,
+  "whatItDoes": [
+    "Takes product-spec notes and drafts structured documentation, API references, and user guides.",
+    "The author edits the generated draft rather than publishing it without review.",
+    "The author says detailed input notes are important: vague notes produce vague documentation."
+  ],
+  "requirements": [
+    "Product-spec notes detailed enough to describe the intended behavior and documentation needs",
+    "An AI agent in the author's background-agent setup, which the article says runs on a Linux VPS; the workflow's exact model and runtime are not identified",
+    "A human editor to review and refine the draft before it is used"
+  ],
+  "steps": [
+    "Provide the agent with product-spec notes.",
+    "Ask it to turn the notes into structured documentation, API references, or user guides.",
+    "Review and edit the draft before incorporating or publishing it."
+  ],
+  "configSnippet": "Input: detailed product-spec notes → outputs: structured documentation, API references, and user guides → human editing pass.",
+  "configLabel": "Documented task pattern from the author's account",
+  "limitations": [
+    "The article does not identify which model, agent framework, retrieval method, or documentation-system integration powers this particular workflow.",
+    "The author says output quality depends on specific input notes; the reported setup time and editing time are self-reported and not independently checked.",
+    "The source describes a first-draft workflow with human editing, not autonomous publication or verified API documentation."
+  ],
+  "source": {
+    "title": "I Built 6 AI Agent Workflows in 2026: Here's What Actually Saved Me Time (And What Didn't)",
+    "url": "https://techfind777.hashnode.dev/i-built-6-ai-agent-workflows-in-2026-heres-what-actually-saved-me-time-and-what-didnt",
+    "platform": "Hashnode article",
+    "checkedOn": "2026-12-08"
+  }
+}

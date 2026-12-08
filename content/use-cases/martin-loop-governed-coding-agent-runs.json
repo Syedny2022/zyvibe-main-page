@@ -1,0 +1,42 @@
+{
+  "slug": "martin-loop-governed-coding-agent-runs",
+  "title": "Run Coding Agents with Explicit Limits and Verifiable Handoffs",
+  "oneLiner": "MartinLoop wraps a coding-agent task with preflight checks, scope and iteration limits, a configured verifier, recovery evidence, and a clear handoff state.",
+  "goal": "code-and-repo-automation",
+  "agent": "martin-loop",
+  "agentName": "MartinLoop",
+  "harness": "terminal-cli",
+  "role": "Builders and engineering teams who need a bounded, checkable coding-agent run",
+  "evidence": "Documented",
+  "evidenceDetail": "MartinLoop's GitHub quickstart documents a demo run with Codex, `npm test`, a $2 budget cap, and a one-iteration limit, followed by a dossier review. These are setup instructions, not independently reproduced production results. The guide cautions that a VERIFIED state proves only what the configured verifier checks.",
+  "addedOn": "2026-12-08",
+  "order": 78,
+  "whatItDoes": [
+    "Captures a task and definition of done, then checks readiness before running the selected coding agent.",
+    "Controls a run using configured edit scope, budget, iteration limits, stop conditions, and independent verification commands; preserves recovery and rollback evidence when needed.",
+    "Produces a finite VERIFIED, STOPPED, or NEEDS REVIEW handoff with a run receipt and dossier rather than relying only on the coding agent's completion claim."
+  ],
+  "requirements": [
+    "Node.js 20+ and npm for the packaged demo",
+    "A local workspace and a verifier command that matches the task, such as `npm test`",
+    "For live runs, an installed and authenticated coding-agent CLI such as Codex or Claude Code"
+  ],
+  "steps": [
+    "Run `npx -y martin-loop@latest start` and `npx -y martin-loop@latest demo` to prepare the demo workspace.",
+    "Install the demo workspace dependencies, then run a bounded task with a chosen engine, verifier, budget cap, and iteration limit.",
+    "Inspect the latest dossier or receipt to review the stop reason, verifier evidence, budget status, and next safe action."
+  ],
+  "configSnippet": "npx -y martin-loop@latest run \"Summarize the demo workspace and prove tests still pass\" --engine codex --verify \"npm test\" --budget-usd 2 --max-iterations 1",
+  "configLabel": "Documented demo command with verification and limits",
+  "limitations": [
+    "MartinLoop governs the surrounding run but does not replace the coding agent, Git, CI, security scanners, or human code review.",
+    "A VERIFIED result means the configured evidence passed; it is not a universal correctness guarantee or an automatic merge approval.",
+    "The quickstart documents a demo path; this entry does not claim independent production performance or savings."
+  ],
+  "source": {
+    "title": "MartinLoop Quickstart",
+    "url": "https://github.com/Keesan12/martin-loop/blob/main/docs/getting-started/quickstart.md",
+    "platform": "GitHub repository documentation",
+    "checkedOn": "2026-12-08"
+  }
+}

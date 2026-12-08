@@ -19,6 +19,14 @@ export function organizationSchema(): Json {
       "https://seo.zyvibe.com",
       "https://zyvibe.me",
       "https://github.com/Syedny2022",
+      "https://www.linkedin.com/in/zyvibe/",
+      "https://www.facebook.com/zyvibe/",
+      "https://www.facebook.com/mohsyednyc",
+      "https://www.pinterest.com/zyvibeai/",
+      "https://www.reddit.com/user/BookkeeperStreet3369/",
+      "https://dev.to/syedmoh_zyvibe",
+      "https://substack.com/@zyvibe",
+      "https://zyvibe.substack.com/",
     ],
   };
 }
@@ -124,7 +132,15 @@ export function personSchema(): Json {
     name: SITE.founder.name,
     jobTitle: "Founder, Zyvibe",
     url: SITE.founder.url,
-    sameAs: ["https://github.com/Syedny2022", "https://zyvibe.me"],
+    sameAs: [
+      "https://github.com/Syedny2022",
+      "https://zyvibe.me",
+      "https://www.linkedin.com/in/zyvibe/",
+      "https://www.pinterest.com/zyvibeai/",
+      "https://www.reddit.com/user/BookkeeperStreet3369/",
+      "https://dev.to/syedmoh_zyvibe",
+      "https://substack.com/@zyvibe",
+    ],
     worksFor: { "@id": ORGANIZATION_ID },
   };
 }

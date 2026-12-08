@@ -14,11 +14,11 @@ export const SITE = {
     url: "https://zyvibe.me",
   },
   emails: {
-    contact: "contact@zyvibe.com",
-    privacy: "contact@zyvibe.com",
-    corrections: "contact@zyvibe.com",
+    contact: "moh@zyvibe.com",
+    privacy: "moh@zyvibe.com",
+    corrections: "moh@zyvibe.com",
     transactionalFrom: "Zyvibe <receipts@mail.zyvibe.com>",
-    alertsTo: "listings@mail.zyvibe.com",
+    alertsTo: "moh@zyvibe.com",
   },
   analytics: {
     googleTagId: "GT-NNXKN8VR",

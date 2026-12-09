@@ -1,0 +1,43 @@
+{
+  "slug": "github-agentic-workflows-daily-repo-status",
+  "title": "Post a Daily Repository Status Report as a GitHub Issue",
+  "oneLiner": "GitHub's prebuilt agentic workflow reviews recent repository activity each day and creates a labeled status issue with highlights, recommendations, and actionable next steps.",
+  "goal": "workflow-orchestration",
+  "agent": "github-agentic-workflows",
+  "agentName": "GitHub Agentic Workflows",
+  "harness": "cloud-agent",
+  "role": "Repository maintainers who want a concise daily pulse on project activity",
+  "evidence": "Documented",
+  "evidenceDetail": "GitHub's public repo-status workflow defines daily and manual triggers, read-only contents/issues/pull-request permissions, and a safe issue-creation output with a `[repo-status]` prefix and `report`/`daily-status` labels; older report issues are closed. GitHub's official quickstart describes adding the template with `gh aw add-wizard githubnext/agentics/daily-repo-status`, configuring an AI engine, and reviewing the generated workflow PR. This is official documentation, not an independently reproduced production run.",
+  "addedOn": "2026-12-09",
+  "order": 82,
+  "whatItDoes": [
+    "Collects recent issues, pull requests, discussions, releases, and code changes on a daily schedule or on manual dispatch.",
+    "Summarizes progress, goal reminders, community highlights, project recommendations, and actionable next steps as a GitHub issue.",
+    "Uses read-only repository permissions for analysis and a constrained safe-output step to create a `[repo-status]` issue labeled `report` and `daily-status`, closing older reports."
+  ],
+  "requirements": [
+    "A GitHub repository with GitHub Actions enabled and permission to add workflow files",
+    "GitHub CLI with the GitHub Agentic Workflows extension, plus a supported AI engine and its required authentication secret",
+    "A maintainer to review and merge the generated workflow pull request and check the resulting status issues"
+  ],
+  "steps": [
+    "Install the GitHub Agentic Workflows CLI extension with `gh extension install github/gh-aw`.",
+    "Run `gh aw add-wizard githubnext/agentics/daily-repo-status`, select an AI engine, and configure the requested authentication.",
+    "Review and merge the pull request containing the workflow Markdown and compiled Actions lockfile.",
+    "Run the workflow once if desired, then inspect the daily `[repo-status]` issue and adjust the workflow prompt to fit the repository."
+  ],
+  "configSnippet": "`gh aw add-wizard githubnext/agentics/daily-repo-status`",
+  "configLabel": "Official GitHub Agentic Workflows quickstart command",
+  "limitations": [
+    "The cited pages document the template and its expected output; this record does not claim that Zyvibe ran it or independently verify report accuracy.",
+    "The generated issue is an AI-written summary and should be checked against the underlying repository activity before maintainers act on recommendations.",
+    "The template closes older status reports when creating a new one, so it is designed to keep a current daily report rather than preserve each report as an open issue."
+  ],
+  "source": {
+    "title": "Repo Status Agentic Workflow (GitHub Agentics)",
+    "url": "https://github.com/githubnext/agentics/blob/main/workflows/repo-status.md",
+    "platform": "GitHub official workflow template",
+    "checkedOn": "2026-12-09"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "slug": "imbue-mngr-parallel-cli-e2e-testing",
+  "title": "Expand CLI Tutorial Coverage with Parallel Coding Agents",
+  "oneLiner": "Imbue documents a workflow that maps tutorial commands to pytest cases, assigns each test to a Claude agent, records CLI/TUI artifacts, and integrates the resulting fixes into one reviewable PR.",
+  "goal": "testing-and-qa",
+  "agent": "claude-code",
+  "agentName": "Claude Coding Agents",
+  "harness": "terminal-cli",
+  "role": "Engineering teams maintaining a CLI tool with tutorial examples and end-to-end tests",
+  "evidence": "Documented",
+  "evidenceDetail": "Imbue's engineering article describes testing its mngr CLI demo from tutorial command blocks through pytest and one-agent-per-test work. The workflow collects result JSON, command transcripts, and terminal recordings, then uses an integrator agent to prepare one reviewable PR. The authors describe scaling from local agents to hundreds of remote Modal sandboxes; these are first-party operational details, not independently reproduced performance results.",
+  "addedOn": "2026-12-09",
+  "order": 81,
+  "whatItDoes": [
+    "Turns command blocks in a CLI tutorial into one or more pytest end-to-end tests and checks that each tutorial block is cited by at least one test.",
+    "Assigns a coding agent to each collected test so it can repair failing tests or product code, or improve tests that already pass.",
+    "Captures CLI transcripts and asciinema recordings for interactive terminal sessions, alongside a JSON result and test artifacts from each agent.",
+    "Uses an integrator agent to combine test and documentation improvements and present implementation fixes as separate, ranked changes in one reviewable pull request."
+  ],
+  "requirements": [
+    "A CLI tutorial whose command blocks can serve as end-to-end test scenarios",
+    "Python and pytest, including a test fixture that runs CLI commands and checks outputs",
+    "The mngr CLI to create, list, pull, and stop agent sessions; the article uses Claude coding agents",
+    "Asciinema and a custom connect command for recording interactive terminal sessions; remote scale in the article uses Modal"
+  ],
+  "steps": [
+    "Write or refine tutorial command blocks, then use the documented sync-tutorial-to-e2e-tests skill to draft associated pytest functions.",
+    "Run a script that verifies every tutorial block is cited by at least one test, and collect test names with `pytest --collect-only`.",
+    "Use mngr to launch one agent per test. Ask each agent to fix a failing test or program behavior, or to strengthen a passing test, and save its result JSON and artifacts.",
+    "Collect agent outputs with mngr, then use an integrator agent to combine changes into one PR while keeping implementation fixes individually reviewable."
+  ],
+  "configSnippet": "`pytest --collect-only` → `mngr create` one worker per test → `mngr list` / `mngr pull` / `mngr stop` → `mngr create` an integrator",
+  "configLabel": "Documented parallel test-and-integrate pipeline",
+  "limitations": [
+    "The authors say agents often need help producing good end-to-end tests; some become blocked or confused, and changes can require human intervention during integration.",
+    "The final PR still needs human review; a passing test or agent report is not proof that the full product is correct.",
+    "The article describes the team's own mngr workflow and scaling approach but provides no independent performance benchmark or general success rate for generated tests."
+  ],
+  "source": {
+    "title": "A case study in testing with 100+ of Claude agents in parallel",
+    "url": "https://imbue.com/product/mngr_part_2/",
+    "platform": "Imbue engineering blog",
+    "checkedOn": "2026-12-09"
+  }
+}

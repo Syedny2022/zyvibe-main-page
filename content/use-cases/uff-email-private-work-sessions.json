@@ -1,0 +1,42 @@
+{
+  "slug": "uff-email-private-work-sessions",
+  "title": "Use Email Threads as Private Agent Work Sessions",
+  "oneLiner": "Uff.email's founder describes a private email assistant that reads, analyzes, and remembers material in thread-scoped sessions, helps shape a response, and leaves sending and external action to the user.",
+  "goal": "workflow-orchestration",
+  "agent": "uff-email-assistant",
+  "agentName": "Uff.email Email Assistant",
+  "harness": "cloud-agent",
+  "role": "People who want asynchronous help with email and documents without delegating the final external action",
+  "evidence": "Provider-Supplied Claim",
+  "evidenceDetail": "In a public Indie Hackers post, the builder invites people to test an email-based assistant. In follow-up comments, the builder clarifies that each thread is a private session: the assistant reads, analyzes, remembers, reminds, and helps the owner form a better response, while the owner sends messages and takes action. This is the provider's own account, not an independent user evaluation.",
+  "addedOn": "2026-12-09",
+  "order": 83,
+  "whatItDoes": [
+    "Lets the owner send a question or forward material to a dedicated assistant email address, then continue the work in the same email thread.",
+    "Uses the thread as a private session context to read and analyze material, remember relevant details, provide reminders, and help the owner prepare a response.",
+    "Keeps external communication and action with the owner; the builder says the assistant is private and does not reply to other people or act on the owner's behalf."
+  ],
+  "requirements": [
+    "A Uff.email assistant address and an email account from which the owner can send or forward messages",
+    "The owner must explicitly send or forward the content they want the assistant to consider; the builder says the assistant does not read the owner's whole inbox",
+    "The owner reviews and sends any external reply or performs any follow-up action"
+  ],
+  "steps": [
+    "Send a question or forward a relevant email or document to the assistant's address.",
+    "Continue the collaboration in the same private email thread while the assistant analyzes, remembers, or helps prepare a response.",
+    "Review the result and send any message or take any external action yourself."
+  ],
+  "configSnippet": "Send or forward material to your assistant address → iterate in the same private thread → review and act yourself.",
+  "configLabel": "Builder-described email interaction",
+  "limitations": [
+    "The builder initially calls it an idea but invites test requests; the Indie Hackers discussion does not describe the technical stack, memory implementation, or independent test results.",
+    "Capabilities and privacy boundaries are the provider's own claims and are not independently verified here.",
+    "Do not infer inbox-wide access or autonomous sending: the builder explicitly says the assistant only talks to its owner and the owner sends and acts."
+  ],
+  "source": {
+    "title": "An e-mail based AI co-worker",
+    "url": "https://www.indiehackers.com/post/an-e-mail-based-ai-co-worker-b2cab75373",
+    "platform": "Indie Hackers post",
+    "checkedOn": "2026-12-09"
+  }
+}

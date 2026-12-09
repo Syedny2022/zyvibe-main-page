@@ -1,0 +1,42 @@
+{
+  "slug": "claude-webmcp-frontend-runtime-verification",
+  "title": "Verify AI-Built Frontends in a Real Browser",
+  "oneLiner": "A frontend engineer reports using a browser runtime verifier to click through an AI-built page in real Chrome, monitor the console, and capture screenshots at three viewport sizes.",
+  "goal": "testing-and-qa",
+  "agent": "webmcp-runtime-verifier",
+  "agentName": "WebMCP Runtime Verifier",
+  "harness": "browser-sdk",
+  "role": "Frontend engineers using coding agents who want a real-browser check after implementation",
+  "evidence": "Reported",
+  "evidenceDetail": "In an Ask HN post, a frontend engineer says their runtime verifier, which they call WebMCP, drives a real Chrome browser, clicks through the page, watches the console, and takes screenshots at three viewports. The post also describes an AI-heavy coding and review environment, but does not provide the verifier's configuration or independent defect-detection results; this is a single user's report.",
+  "addedOn": "2026-12-09",
+  "order": 84,
+  "whatItDoes": [
+    "Runs a frontend page through an agent-controlled real Chrome browser after implementation.",
+    "Clicks through page interactions and watches the browser console while the workflow runs.",
+    "Captures screenshots at three viewport sizes as part of the author's runtime verification workflow."
+  ],
+  "requirements": [
+    "A running frontend page that the browser verifier can access",
+    "A real Chrome session controlled by a browser agent; the author calls the verifier WebMCP",
+    "The ability to exercise page interactions, inspect console output, and capture screenshots at multiple viewport sizes"
+  ],
+  "steps": [
+    "After an AI coding session, run the browser verifier against the updated frontend.",
+    "Have it navigate and click through the page in real Chrome while monitoring console output.",
+    "Capture screenshots at three viewport sizes and use the browser run as a runtime check alongside other review."
+  ],
+  "configSnippet": "Real Chrome page walk-through → interaction clicks → console monitoring → screenshots at 3 viewports",
+  "configLabel": "Runtime verification pattern from the author's report",
+  "limitations": [
+    "The Hacker News post does not identify the exact WebMCP package, setup steps, browser assertions, or whether checks run in CI.",
+    "Console monitoring and screenshots do not establish that all visual, accessibility, or functional requirements passed; the author provides no independent evaluation or quantitative defect-reduction result.",
+    "This is one engineer's self-reported workflow, not a general reliability benchmark."
+  ],
+  "source": {
+    "title": "Ask HN: I stopped fighting AI over-reliance and built a workflow around it",
+    "url": "https://news.ycombinator.com/item?id=48979474",
+    "platform": "Hacker News Ask HN",
+    "checkedOn": "2026-12-09"
+  }
+}

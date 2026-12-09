@@ -243,7 +243,7 @@ export default async function UseCasePage({ params }: { params: Promise<Params> 
                   <ul className="aside-links">
                     <li>
                       <a href="https://seo.zyvibe.com" rel="noopener">
-                        Find a specialist
+                        Compare SEO & AI tools
                       </a>
                     </li>
                   </ul>

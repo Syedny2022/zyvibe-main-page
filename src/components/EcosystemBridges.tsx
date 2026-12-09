@@ -9,10 +9,10 @@ const BRIDGES = [
   },
   {
     domain: "seo.zyvibe.com",
-    eyebrow: "Find a specialist",
-    title: "Find a remote solo developer",
-    body: "An index of strictly remote solo developers and solo agencies for agent implementation, technical SEO, and integrations. Contact providers directly; Zyvibe does not mediate the work.",
-    cta: "Find a Specialist",
+    eyebrow: "Compare search tools",
+    title: "Explore SEO & AI SEO tools",
+    body: "Compare SEO, AI SEO, GEO, analytics, and technical search software in the Zyvibe directory.",
+    cta: "Compare SEO & AI Tools",
     href: "https://seo.zyvibe.com",
   },
   {

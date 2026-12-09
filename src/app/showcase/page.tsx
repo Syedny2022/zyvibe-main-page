@@ -75,8 +75,8 @@ export default async function ShowcasePage() {
               <p className="label-caps">Reserve a placement</p>
               <h2 className="advertise-title">Advertise on Zyvibe</h2>
               <p className="advertise-body">
-                The single sponsor plan is $49/month with 2 slots max. Submit the project URL at
-                checkout; manual approval is required before any placement goes live.
+                The single sponsor plan is a one-time $49 / 30-day placement with 2 slots max. Submit the project URL at
+                checkout; manual approval is required before any placement goes live. There is no auto-renewal.
               </p>
             </div>
             <div className="advertise-actions">
@@ -84,7 +84,7 @@ export default async function ShowcasePage() {
                 Advertise on Zyvibe
               </Link>
               <p className="mono advertise-price">
-                $49/month · 2 slots max
+                $49 / 30 days · 2 slots max
               </p>
             </div>
           </div>

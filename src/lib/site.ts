@@ -50,10 +50,10 @@ export const ECOSYSTEM = [
     description: "Implementation guides, Search Console walkthroughs, and publishing workflows.",
   },
   {
-    label: "Find Specialists",
+    label: "Compare SEO & AI Tools",
     href: "https://seo.zyvibe.com",
     domain: "seo.zyvibe.com",
-    description: "Remote solo developers and solo agencies for agent and SEO work.",
+    description: "Compare SEO, AI SEO, GEO, and technical search software tools.",
   },
   {
     label: "Moh & Blueprints",

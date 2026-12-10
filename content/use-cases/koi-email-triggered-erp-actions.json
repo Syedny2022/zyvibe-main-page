@@ -1,0 +1,43 @@
+{
+  "slug": "koi-email-triggered-erp-actions",
+  "title": "Route Operational Emails into ERP Record Actions",
+  "oneLiner": "Koi's builder described assigning email addresses to orders, quotes, supplier orders, and customers so an AI agent can extract incoming details, update records, and handle select customer messages.",
+  "goal": "workflow-orchestration",
+  "agent": "koi-agentic-erp",
+  "agentName": "Koi ERP Agent",
+  "harness": "cloud-agent",
+  "role": "Small ecommerce merchants managing orders, quotes, suppliers, and customer communications in Koi",
+  "evidence": "Provider-Supplied Claim",
+  "evidenceDetail": "In a Jan 11, 2025 Hacker News comment, a Koi builder says their maker/STEM electronics business used its agentic ERP daily and describes record-specific email addresses and actions. Koi's current site also lists AI-powered customer-service emails and AI product metadata, but does not verify every historical email-to-record action. Treat the detailed workflow as the founder's report, not an independent evaluation.",
+  "addedOn": "2026-12-10",
+  "order": 86,
+  "whatItDoes": [
+    "Assigns separate email addresses to business objects such as orders, quotes, supplier orders, and customers, using Rails Action Mailbox as described by the builder.",
+    "Extracts details from forwarded messages and can create a quote, attach a purchase-order PDF to an order, or update an order with supplier tracking information.",
+    "Can also be asked to send a customer a tax invoice or an out-of-stock notice, according to the builder."
+  ],
+  "requirements": [
+    "A Koi ERP account with the relevant order, quote, supplier-order, or customer records",
+    "Record-specific email addresses and the AI features described by the builder",
+    "Access to the relevant order, supplier, inventory, and customer information in Koi"
+  ],
+  "steps": [
+    "Use the email address assigned to the relevant Koi record, such as an order or supplier order.",
+    "Forward the supplier confirmation, purchase-order PDF, or other relevant message to that record address.",
+    "Let Koi extract the details and perform the described record action, such as attaching the PDF or updating tracking information.",
+    "For customer service, ask Koi to send a tax invoice or an out-of-stock notice; review any data change or outbound message because approval controls are not documented in the source."
+  ],
+  "configSnippet": "Forward supplier confirmation → order-specific email → extract tracking → update that order; use record-linked email for quote creation and purchase-order attachment.",
+  "configLabel": "Email-to-record examples from the builder's report",
+  "limitations": [
+    "The detailed workflow comes from a first-person founder report dated Jan 2025; current Koi pages do not confirm that every specific record-email action remains available.",
+    "The source does not document per-action approval gates, rollback, privacy controls, error rates, or independent evaluation. Review ERP changes and customer messages before relying on them.",
+    "Koi also has barcode-based fulfillment automation; do not assume those deterministic barcode tasks are performed by the AI agent."
+  ],
+  "source": {
+    "title": "Koi builder's agentic ERP report",
+    "url": "https://news.ycombinator.com/item?id=42630733",
+    "platform": "Hacker News comment by the builder",
+    "checkedOn": "2026-12-10"
+  }
+}

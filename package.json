@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "build": "next build && node scripts/verify-enrichment.cjs",
     "dev": "next dev",
-    "build": "next build",
     "pages:build": "npx @cloudflare/next-on-pages@1",
     "start": "next start",
     "lint": "next lint"

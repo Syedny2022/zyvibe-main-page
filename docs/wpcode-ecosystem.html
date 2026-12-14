@@ -1,0 +1,67 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+.zy-foot{box-sizing:border-box;width:min(92%,1180px);margin:auto;padding:3rem 0;border-top:1px solid #8886}
+.zy-foot{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;font-size:14px}
+.zy-foot strong{font:600 13px var(--font-plex-mono,"IBM Plex Mono"),monospace;text-transform:uppercase}
+.zy-foot a{display:block;margin-top:.65rem;color:inherit;text-decoration:none}
+.zy-foot a:hover{text-decoration:underline;text-decoration-color:#E11D48;text-underline-offset:4px}
+
+body{background:#FAFAFA;color:#111111;font:400 16px/1.55 Inter,sans-serif}
+body :is(h1,h2){font-family:Inter,sans-serif;font-weight:700;line-height:1.12;letter-spacing:-.035em}
+body h1{font-size:clamp(2.125rem,5vw,3.75rem)}body h2{font-size:clamp(1.5rem,3vw,2.125rem)}
+body :is(code,pre,.entry-meta){font-family:"IBM Plex Mono",monospace}
+.zy-top,.zy-top nav{display:flex;align-items:center;justify-content:space-between;gap:1.2rem}
+.zy-top{width:min(92%,1180px);margin:auto;padding:1.25rem 0;border-bottom:1px solid #8886}
+.zy-top a,.zy-foot a{color:#111111;font:500 14px Inter,sans-serif}.zy-top>a{color:#E11D48;font-size:22px;font-weight:700}
+.zy-top details{display:none}
+@media(max-width:900px){.zy-top>nav{display:none}.zy-top details{display:block}.zy-top details nav{flex-direction:column;padding:1rem}.zy-foot{grid-template-columns:1fr 1fr;gap:1rem}}
+</style>
+<template id="zy-layout"><header class="zy-top"><a href="https://blog.zyvibe.com/">Zyvibe</a><nav aria-label="Primary"><a href="https://zyvibe.com/use-cases">AI Workflows</a>
+<a href="https://seo.zyvibe.com/">SEO Tools</a>
+<a href="https://blog.zyvibe.com/">Guides</a>
+<a href="https://zyvibe.me/">Founder</a>
+<a href="https://zyvibe.com/submit">Submit</a></nav><details><summary>Menu</summary><nav aria-label="Mobile"><a href="https://zyvibe.com/use-cases">AI Workflows</a>
+<a href="https://seo.zyvibe.com/">SEO Tools</a>
+<a href="https://blog.zyvibe.com/">Guides</a>
+<a href="https://zyvibe.me/">Founder</a>
+<a href="https://zyvibe.com/submit">Submit</a></nav></details></header><footer class="zy-foot">
+<div><strong>Ecosystem</strong>
+<a href="https://zyvibe.com/use-cases">AI Workflows</a>
+<a href="https://seo.zyvibe.com/">SEO Tools</a>
+<a href="https://blog.zyvibe.com/">Guides</a>
+<a href="https://zyvibe.me/">Founder</a></div>
+<div><strong>Compare</strong>
+<a href="https://zyvibe.com/compare-harnesses">Agent costs</a>
+<a href="https://seo.zyvibe.com/compare-pricing/">Tool pricing</a>
+<a href="https://zyvibe.com/playbooks">Playbooks</a>
+<a href="https://zyvibe.com/goals">Goals</a>
+<a href="https://zyvibe.com/agents">Agents</a>
+<a href="https://zyvibe.com/harnesses">Harnesses</a></div>
+<div><strong>Participate</strong>
+<a href="https://zyvibe.com/submit">Submit a workflow</a>
+<a href="https://seo.zyvibe.com/submit/">Submit a tool</a>
+<a href="https://zyvibe.com/promote">Sponsor a workflow</a>
+<a href="https://seo.zyvibe.com/promote/">Feature a tool</a>
+<a href="https://zyvibe.com/showcase">Showcase</a>
+<a href="https://seo.zyvibe.com/featured/">Featured tools</a></div>
+<div><strong>Trust</strong>
+<a href="https://zyvibe.com/methodology">Methodology</a>
+<a href="https://zyvibe.com/about">About Zyvibe</a>
+<a href="https://seo.zyvibe.com/about/">About SEO Tools</a>
+<a href="https://zyvibe.com/disclosures">Disclosures</a>
+<a href="https://zyvibe.com/privacy">Privacy</a>
+<a href="https://zyvibe.com/terms">Terms</a>
+<a href="mailto:moh@zyvibe.com">Contact</a></div>
+</footer></template>
+<script>
+(function(){
+ const tpl=document.getElementById('zy-layout');
+ const top=document.getElementById('masthead'),bottom=document.getElementById('colophon');
+ if(!tpl||!top||!bottom)return;
+ const menu=tpl.content.querySelector('details');
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}});
+ top.replaceWith(tpl.content.querySelector('header'));
+ bottom.replaceWith(tpl.content.querySelector('footer'));
+ tpl.remove();
+})();
+</script>

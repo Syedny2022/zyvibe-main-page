@@ -1152,7 +1152,7 @@
       <div class="container">
         <div class="grid-12 hero-eyebrow">
           <div class="eyebrow-left label-caps" id="heroEyebrowLeft">PILLAR A — ZYVIBE.COM</div>
-          <div class="eyebrow-right label-caps" id="heroEyebrowRight">DISCOVER A WORKFLOW → LEARN HOW IT WORKS → FIND A SPECIALIST OR BLUEPRINT</div>
+          <div class="eyebrow-right label-caps" id="heroEyebrowRight">DISCOVER A WORKFLOW → LEARN HOW IT WORKS → Compare SEO Tools OR BLUEPRINT</div>
         </div>
 
         <!-- 4-Property Switcher -->
@@ -1556,7 +1556,7 @@
     const PILLAR_CONFIG = {
       root: {
         eyebrowLeft: "PILLAR A — ZYVIBE.COM",
-        eyebrowRight: "DISCOVER A WORKFLOW → LEARN HOW IT WORKS → FIND A SPECIALIST OR BLUEPRINT",
+        eyebrowRight: "DISCOVER A WORKFLOW → LEARN HOW IT WORKS → Compare SEO Tools OR BLUEPRINT",
         headline: "Real-World AI Agent Use Cases & Workflows",
         caption: "PROPERTY: ZYVIBE.COM\nMONETIZATION: BUILDER SHOWCASE\nSTATUS: REPRODUCED & DOCUMENTED",
         lead: "Discover what people are doing with AI agents and harnesses. Explore source-backed examples, requirements, and implementation details where available.",
@@ -1582,7 +1582,7 @@
         headline: "Remote Solo Developers & Solo Agencies for AI Automation & Technical SEO",
         caption: "PROPERTY: SEO.ZYVIBE.COM\nSCOPE: STRICTLY REMOTE SOLO\nTERMS: DIRECT SCOPE & PAYMENT",
         lead: "Find independent specialists for agent implementation, technical SEO, integrations, and automation. Explore their work and contact providers directly.",
-        primaryCta: "Find a Specialist",
+        primaryCta: "Compare SEO Tools",
         secondaryCta: "Submit Your Profile",
         secondaryAction: "submit-profile",
         filterTarget: "seo.zyvibe.com"

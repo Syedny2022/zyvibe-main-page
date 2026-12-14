@@ -121,7 +121,7 @@ export default function TermsPage() {
             <p>
               Records and placements link to third-party sites. Those sites have their own terms and
               privacy practices. Zyvibe is not responsible for their content, availability, pricing,
-              or conduct, including the conduct of any specialist listed on a sister property.
+              or conduct, including the conduct of any third-party tool, service, or linked website.
             </p>
 
             <h2>7. Newsletter</h2>

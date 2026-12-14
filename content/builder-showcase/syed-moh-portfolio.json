@@ -1,8 +1,8 @@
 {
   "slug": "syed-moh-portfolio",
   "name": "Syed Moh Portfolio",
-  "tagline": "Projects, implementation notes, and blueprints at zyvibe.me",
-  "description": "The personal site for Syed Moh, founder and full-stack engineer at Zyvibe: shipped projects, implementation notes, and the digital blueprint catalog with license and support terms stated on each product.",
+  "tagline": "Projects and implementation notes at zyvibe.me",
+  "description": "The personal site for Syed Moh, founder and backend engineer at Zyvibe. Explore his projects and the decisions behind the directories.",
   "builderName": "Syed Moh",
   "builderUrl": "https://zyvibe.me",
   "projectUrl": "https://zyvibe.me",

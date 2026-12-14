@@ -6,7 +6,7 @@ import { ECOSYSTEM, SITE, pageOpenGraph } from "@/lib/site";
 import { breadcrumbSchema, graph, organizationSchema, personSchema } from "@/lib/jsonld";
 
 const description =
-  "Zyvibe is a four-property ecosystem for solo builders: a use-case directory, an implementation blog, a remote specialist index, and Moh's blueprint catalog.";
+  "Zyvibe is a four-property ecosystem for solo builders: a use-case directory, an implementation blog, an SEO/GEO software directory, and the founder’s project hub.";
 
 export const metadata: Metadata = {
   title: "About Zyvibe",
@@ -41,9 +41,8 @@ export default function AboutPage() {
           <p className="page-eyebrow label-caps">About · four properties</p>
           <h1 className="page-title">About Zyvibe</h1>
           <p className="page-lead">
-            Zyvibe is a four-property ecosystem for independent builders. The reader journey is
-            simple: discover a workflow, learn how it works, then find a specialist or a reusable
-            resource. {SITE.domain} is the first step in that journey.
+            Zyvibe helps builders discover documented workflows, learn how to implement them, compare
+            SEO/GEO tools, and explore the founder’s projects. zyvibe.com is the workflow directory.
           </p>
         </div>
       </section>
@@ -95,10 +94,12 @@ export default function AboutPage() {
               <li>Directory records are not for sale and cannot be purchased.</li>
               <li>Paid placements carry an Advertisement label beside the item.</li>
               <li>No display advertising network runs on this property.</li>
-              <li>No escrow, dispute handling, or delivery management is offered.</li>
               <li>
-                Providers and builders handle their own scope, pricing, and delivery; Zyvibe only
-                publishes information.
+                Zyvibe publishes information and does not provide implementation services, brokerage,
+                or project management.
+              </li>
+              <li>
+                Third-party tools and websites set their own terms, pricing, and delivery.
               </li>
             </ul>
 

@@ -1,25 +1,9 @@
 import Link from "next/link";
-import { ECOSYSTEM } from "@/lib/site";
+import { NAV } from "@/lib/site";
 import type { SearchEntry } from "@/lib/content";
 import { GlobalSearch } from "./GlobalSearch";
 import { MobileMenu } from "./MobileMenu";
 import { ThemeToggle } from "./ThemeToggle";
-
-const PRIMARY = [
-  { label: "Use Cases", href: "/use-cases" },
-  { label: "Goals", href: "/goals" },
-  { label: "Agents & Harnesses", href: "/agents" },
-  { label: "Solo Builder Playbooks", href: "/playbooks" },
-  { label: "Builder Showcase", href: "/showcase" },
-];
-
-const SECONDARY = [
-  { label: "Methodology", href: "/methodology" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
-  { label: "Submit a Use Case", href: "/submit" },
-  { label: "Advertise on Zyvibe", href: "/promote" },
-];
 
 export function SiteHeader({ searchIndex }: { searchIndex: SearchEntry[] }) {
   return (
@@ -37,7 +21,7 @@ export function SiteHeader({ searchIndex }: { searchIndex: SearchEntry[] }) {
         </Link>
 
         <nav className="nav-links" aria-label="Primary">
-          {PRIMARY.map((item) => (
+          {NAV.map((item) => (
             <Link key={item.href} href={item.href}>
               {item.label}
             </Link>
@@ -47,24 +31,9 @@ export function SiteHeader({ searchIndex }: { searchIndex: SearchEntry[] }) {
         <div className="header-right">
           <GlobalSearch entries={searchIndex} />
           <ThemeToggle />
-          <details className="eco-menu">
-            <summary>Ecosystem</summary>
-            <div className="eco-panel">
-              <p className="eco-panel-title label-caps">Zyvibe ecosystem</p>
-              {ECOSYSTEM.map((item) => (
-                <a key={item.href} href={item.href} rel="noopener">
-                  <span className="eco-label">{item.label}</span>
-                  <span className="eco-domain mono">{item.domain}</span>
-                </a>
-              ))}
-            </div>
-          </details>
-          <Link href="/submit" className="header-submit">
-            Submit a Use Case
-          </Link>
         </div>
 
-        <MobileMenu primary={PRIMARY} secondary={SECONDARY} />
+        <MobileMenu primary={[...NAV]} />
       </div>
     </header>
   );

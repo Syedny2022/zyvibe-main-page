@@ -108,6 +108,7 @@ export default async function HomePage() {
       <JsonLd
         data={graph(
           organizationSchema(),
+          {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What can I compare?", "acceptedAnswer": {"@type": "Answer", "text": "Compare agent runtimes, model costs and hosting requirements for real workflows, or check SEO tools against their free limits and billing periods."}}, {"@type": "Question", "name": "Does sponsorship influence the directory?", "acceptedAnswer": {"@type": "Answer", "text": "Paid placements are labeled Advertisement. Sponsorship does not change editorial evidence labels or buy a recommendation."}}]},
           websiteSchema(),
           collectionPageSchema({
             name: SITE.h1,
@@ -131,7 +132,7 @@ export default async function HomePage() {
               <span aria-hidden="true">—</span> AI Agent Use-Case Directory
             </p>
             <p className="eyebrow-right label-caps">
-              Discover a workflow → learn how it works → find a specialist
+              Discover a workflow → learn how it works → compare SEO &amp; AI tools
             </p>
           </div>
 
@@ -325,9 +326,7 @@ export default async function HomePage() {
           ) : (
             <div className="queue">
               <p className="section-intro">
-                No record carries the <strong>Reproduced by Zyvibe</strong> label yet. These
-                workflows are queued for an end-to-end run; the label is only applied once that run
-                is recorded, so nothing below is presented as tested.
+                These workflows are queued for reproduction. Each links to the source so you can review the setup before running it.
               </p>
               <ol className="queue-list">
                 {queue.map((item, index) => (
@@ -381,13 +380,14 @@ export default async function HomePage() {
         <div className="container">
           <SectionHeader
             index="07"
-            title="Understand the Setup or Find a Specialist"
+            title="Understand the Setup or Compare Tools"
             note="Three paths from a use case"
           />
           <EcosystemBridges />
         </div>
       </section>
 
+      <section className="zy-info"><h2>What Is Zyvibe?</h2><p>Zyvibe helps solo developers choose AI workflows and search tools. Pick a task, check the tools and permissions it needs, then compare costs before running it.</p><a href="https://zyvibe.com/compare-harnesses">Compare agent costs</a><details><summary>What can I compare?</summary><p>Compare agent runtimes, model costs and hosting requirements for real workflows, or check SEO tools against their free limits and billing periods.</p></details><details><summary>Does sponsorship influence the directory?</summary><p>Paid placements are labeled Advertisement. Sponsorship does not change editorial evidence labels or buy a recommendation.</p></details></section>
       <section className="digest-band" id="digest">
         <div className="container">
           <div className="grid-12 digest-grid">

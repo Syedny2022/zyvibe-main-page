@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EvidenceBadge } from "@/components/EvidenceBadge";
 import { CopyBlock } from "@/components/CopyBlock";
+import { VerifiedDetails } from "@/components/VerifiedDetails";
 import { UseCaseList } from "@/components/UseCaseRow";
 import { JsonLd } from "@/components/JsonLd";
 import { getUseCase, getUseCases, relatedUseCases } from "@/lib/content";
@@ -10,6 +11,7 @@ import { goalBySlug, harnessBySlug } from "@/lib/taxonomy";
 import { formatDate } from "@/lib/format";
 import { breadcrumbSchema, graph, techArticleSchema } from "@/lib/jsonld";
 import { pageOpenGraph } from "@/lib/site";
+import verifiedRows from '../../../../content/verified-priority.json';
 
 type Params = { slug: string };
 
@@ -59,7 +61,7 @@ export default async function UseCasePage({ params }: { params: Promise<Params> 
             description: useCase.oneLiner,
             path: `/use-cases/${useCase.slug}`,
             datePublished: useCase.addedOn,
-            dateModified: useCase.source.checkedOn,
+            dateModified: verifiedRows.find(row => row.slug === useCase.slug)?.verifiedOn ?? useCase.source.checkedOn,
             sourceUrl: useCase.source.url,
           }),
           breadcrumbSchema([
@@ -108,7 +110,9 @@ export default async function UseCasePage({ params }: { params: Promise<Params> 
         <div className="container">
           <div className="detail-grid">
             <div className="detail-main prose">
+              <VerifiedDetails slug={useCase.slug} />
               <h2>What This Workflow Does</h2>
+              <details><summary>Featured on Zyvibe badge</summary><p>Optional attribution to this listing; not a certification or paid endorsement.</p><CopyBlock label="Copy badge HTML" text={`<a href="https://zyvibe.com/use-cases/${useCase.slug}" style="display:inline-block;padding:8px 12px;border:1px solid #111;color:#111;background:#FAFAFA;text-decoration:none;font:600 14px sans-serif">Featured on Zyvibe</a>`} /></details>
               {useCase.whatItDoes.map((paragraph) => (
                 <p key={paragraph.slice(0, 40)}>{paragraph}</p>
               ))}
@@ -213,8 +217,8 @@ export default async function UseCasePage({ params }: { params: Promise<Params> 
               <div className="aside-box">
                 <p className="aside-title label-caps">Next step</p>
                 <p>
-                  Read the implementation guide for this kind of task, or find a remote specialist to
-                  do it.
+                  Read the implementation guide, compare relevant tools, or follow the solo-builder
+                  playbooks to work through the setup yourself.
                 </p>
                 <ul className="aside-links">
                   <li>
@@ -224,7 +228,7 @@ export default async function UseCasePage({ params }: { params: Promise<Params> 
                   </li>
                   <li>
                     <a href="https://seo.zyvibe.com" rel="noopener">
-                      Find a Specialist
+                      Compare SEO &amp; AI Tools
                     </a>
                   </li>
                   <li>
@@ -237,8 +241,8 @@ export default async function UseCasePage({ params }: { params: Promise<Params> 
                 <div className="aside-box">
                   <p className="aside-title label-caps">Multi-agent setup?</p>
                   <p>
-                    This workflow coordinates several steps or agents. Use the playbooks for
-                    scaffolding or find a specialist to wire it up.
+                    This workflow coordinates several steps or agents. Use a playbook to scaffold
+                    the setup and review each step.
                   </p>
                   <ul className="aside-links">
                     <li>

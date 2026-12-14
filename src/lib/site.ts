@@ -27,13 +27,26 @@ export const SITE = {
 } as const;
 
 export const NAV = [
-  { label: "Use Cases", href: "/use-cases" },
-  { label: "Goals", href: "/goals" },
-  { label: "Agents & Harnesses", href: "/agents" },
-  { label: "Solo Builder Playbooks", href: "/playbooks" },
-  { label: "Builder Showcase", href: "/showcase" },
-  { label: "Ecosystem", href: "/about" },
-  { label: "Submit a Use Case", href: "/submit" },
+  {
+    "label": "AI Workflows",
+    "href": "https://zyvibe.com/use-cases"
+  },
+  {
+    "label": "SEO Tools",
+    "href": "https://seo.zyvibe.com/"
+  },
+  {
+    "label": "Guides",
+    "href": "https://blog.zyvibe.com/"
+  },
+  {
+    "label": "Founder",
+    "href": "https://zyvibe.me/"
+  },
+  {
+    "label": "Submit",
+    "href": "https://zyvibe.com/submit"
+  }
 ] as const;
 
 export const ECOSYSTEM = [
@@ -56,10 +69,10 @@ export const ECOSYSTEM = [
     description: "Compare SEO, AI SEO, GEO, and technical search software tools.",
   },
   {
-    label: "Moh & Blueprints",
+    label: "Founder",
     href: "https://zyvibe.me",
     domain: "zyvibe.me",
-    description: "Moh's projects, implementation notes, and blueprint catalog.",
+    description: "Moh's projects and implementation notes.",
   },
 ] as const;
 

@@ -7,9 +7,6 @@ import {
   getUseCases,
 } from "@/lib/content";
 import { SITE } from "@/lib/site";
-import verifiedRows from '../../content/verified-priority.json';
-
-const LAST_CHECK = new Date("2026-11-21T00:00:00Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
@@ -29,47 +26,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/privacy",
     "/terms",
     "/disclosures",
-  ].map((path) => ({
-    url: `${SITE.url}${path}`,
-    lastModified: path === '/compare-harnesses' ? new Date('2026-12-10T00:00:00Z') : LAST_CHECK,
-    changeFrequency: "weekly" as const,
-    priority: path === "/" ? 1 : 0.7,
-  }));
+  ].map((path) => `${SITE.url}${path}`);
 
-  const useCases = getUseCases().map((item) => ({
-    url: `${SITE.url}/use-cases/${item.slug}`,
-    lastModified: new Date(`${verifiedRows.find(row => row.slug === item.slug)?.verifiedOn ?? item.source.checkedOn}T00:00:00Z`),
-    changeFrequency: "monthly" as const,
-    priority: 0.8,
-  }));
+  const useCases = getUseCases().map((item) => `${SITE.url}/use-cases/${item.slug}`);
 
-  const goals = getGoalCollections().map((goal) => ({
-    url: `${SITE.url}/goals/${goal.slug}`,
-    lastModified: LAST_CHECK,
-    changeFrequency: "weekly" as const,
-    priority: 0.6,
-  }));
+  const goals = getGoalCollections().map((goal) => `${SITE.url}/goals/${goal.slug}`);
 
-  const agents = getAgentCollections().map((agent) => ({
-    url: `${SITE.url}/agents/${agent.slug}`,
-    lastModified: LAST_CHECK,
-    changeFrequency: "monthly" as const,
-    priority: 0.5,
-  }));
+  const agents = getAgentCollections().map((agent) => `${SITE.url}/agents/${agent.slug}`);
 
-  const harnesses = getHarnessCollections().map((harness) => ({
-    url: `${SITE.url}/harnesses/${harness.slug}`,
-    lastModified: LAST_CHECK,
-    changeFrequency: "monthly" as const,
-    priority: 0.5,
-  }));
+  const harnesses = getHarnessCollections().map((harness) => `${SITE.url}/harnesses/${harness.slug}`);
 
-  const playbooks = getPlaybooks().map((playbook) => ({
-    url: `${SITE.url}/playbooks/${playbook.slug}`,
-    lastModified: LAST_CHECK,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
+  const playbooks = getPlaybooks().map((playbook) => `${SITE.url}/playbooks/${playbook.slug}`);
 
-  return [...staticRoutes, ...goals, ...agents, ...harnesses, ...playbooks, ...useCases];
+  return [...staticRoutes, ...goals, ...agents, ...harnesses, ...playbooks, ...useCases].map(
+    (url) => ({ url })
+  );
 }

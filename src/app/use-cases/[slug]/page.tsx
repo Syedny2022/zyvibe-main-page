@@ -165,6 +165,22 @@ export default async function UseCasePage({ params }: { params: Promise<Params> 
                 recommendation. If the tool has changed since the check date,{" "}
                 <Link href="/contact">report it</Link>.
               </p>
+
+              <h2>Questions About This Workflow</h2>
+              <section>
+                <h3>What does this workflow do?</h3>
+                <p>{useCase.oneLiner}</p>
+              </section>
+              <section>
+                <h3>Which agent and harness does it use?</h3>
+                <p>
+                  It uses {useCase.agentName} inside {harness?.label ?? useCase.harness}.
+                </p>
+              </section>
+              <section>
+                <h3>What does the evidence label tell me?</h3>
+                <p>{useCase.evidenceDetail}</p>
+              </section>
             </div>
 
             <aside className="detail-aside">

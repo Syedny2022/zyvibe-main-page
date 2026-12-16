@@ -55,6 +55,28 @@ const QUEUE_SLUGS = [
   "playwright-mcp-deterministic-e2e-testing",
   "browser-use-deterministic-web-automation",
 ];
+const HOMEPAGE_FAQS = [
+  {
+    question: "How can a solo developer use a workflow page?",
+    answer:
+      "Review the listed requirements, steps, limitations, and source before adapting a workflow to your own project.",
+  },
+  {
+    question: "Does every listing mean Zyvibe tested the workflow?",
+    answer:
+      "No. Documented means the source lists requirements and steps; Reported means a source describes the workflow. Only records labeled Reproduced by Zyvibe indicate an end-to-end reproduction by Zyvibe.",
+  },
+  {
+    question: "What can I compare?",
+    answer:
+      "Compare agent runtimes, model costs and hosting requirements for real workflows, or check SEO tools against their free limits and billing periods.",
+  },
+  {
+    question: "Does sponsorship influence the directory?",
+    answer:
+      "Paid placements are labeled Advertisement. Sponsorship does not change editorial evidence labels or buy a recommendation.",
+  },
+] as const;
 
 export default async function HomePage() {
   const counts = useCaseCounts();
@@ -108,7 +130,14 @@ export default async function HomePage() {
       <JsonLd
         data={graph(
           organizationSchema(),
-          {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What can I compare?", "acceptedAnswer": {"@type": "Answer", "text": "Compare agent runtimes, model costs and hosting requirements for real workflows, or check SEO tools against their free limits and billing periods."}}, {"@type": "Question", "name": "Does sponsorship influence the directory?", "acceptedAnswer": {"@type": "Answer", "text": "Paid placements are labeled Advertisement. Sponsorship does not change editorial evidence labels or buy a recommendation."}}]},
+          {
+            "@type": "FAQPage",
+            mainEntity: HOMEPAGE_FAQS.map(({ question, answer }) => ({
+              "@type": "Question",
+              name: question,
+              acceptedAnswer: { "@type": "Answer", text: answer },
+            })),
+          },
           websiteSchema(),
           collectionPageSchema({
             name: SITE.h1,
@@ -387,7 +416,21 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="zy-info"><h2>What Is Zyvibe?</h2><p>Zyvibe helps solo developers choose AI workflows and search tools. Pick a task, check the tools and permissions it needs, then compare costs before running it.</p><a href="https://zyvibe.com/compare-harnesses">Compare agent costs</a><details><summary>What can I compare?</summary><p>Compare agent runtimes, model costs and hosting requirements for real workflows, or check SEO tools against their free limits and billing periods.</p></details><details><summary>Does sponsorship influence the directory?</summary><p>Paid placements are labeled Advertisement. Sponsorship does not change editorial evidence labels or buy a recommendation.</p></details></section>
+      <section className="zy-info" aria-labelledby="what-is-zyvibe">
+        <h2 id="what-is-zyvibe">What Is Zyvibe?</h2>
+        <p>
+          Zyvibe helps solo developers choose AI workflows and search tools. Pick a task, check
+          the tools and permissions it needs, then compare costs before running it.
+        </p>
+        <a href="https://zyvibe.com/compare-harnesses">Compare agent costs</a>
+        <h3>Questions for solo developers</h3>
+        {HOMEPAGE_FAQS.map(({ question, answer }) => (
+          <details key={question}>
+            <summary>{question}</summary>
+            <p>{answer}</p>
+          </details>
+        ))}
+      </section>
       <section className="digest-band" id="digest">
         <div className="container">
           <div className="grid-12 digest-grid">

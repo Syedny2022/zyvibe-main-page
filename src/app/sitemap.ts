@@ -24,7 +24,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/submit",
     "/promote",
     "/methodology",
-    "/manual-tests",
     "/about",
     "/contact",
     "/privacy",

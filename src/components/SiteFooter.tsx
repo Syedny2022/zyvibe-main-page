@@ -21,7 +21,6 @@ export function SiteFooter() {
 <a href="https://seo.zyvibe.com/featured/">Featured tools</a></div>
 <div><strong>Trust</strong>
 <a href="https://zyvibe.com/methodology">Methodology</a>
-<a href="https://zyvibe.com/manual-tests">Manual test tracker</a>
 <a href="https://zyvibe.com/about">About Zyvibe</a>
 <a href="https://seo.zyvibe.com/about/">About SEO Tools</a>
 <a href="https://zyvibe.com/disclosures">Disclosures</a>

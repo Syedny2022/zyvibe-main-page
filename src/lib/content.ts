@@ -353,6 +353,13 @@ const STATIC_PAGES: SearchEntry[] = [
     group: "Pages",
   },
   {
+    id: "page-manual-tests",
+    label: "Manual AI Visibility Test Tracker",
+    meta: "225-prompt public log",
+    href: "/manual-tests",
+    group: "Pages",
+  },
+  {
     id: "page-about",
     label: "About Zyvibe",
     meta: "Ecosystem",

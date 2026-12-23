@@ -10,10 +10,10 @@ const description =
   "Reserve one of two labeled 30-day Builder Showcase sponsor slots on zyvibe.com with self-serve Stripe Checkout and manual approval.";
 
 export const metadata: Metadata = {
-  title: "Advertise on Zyvibe",
+  title: "Advertise on Zyvibe: Sponsorship and Featured Listings",
   description,
   alternates: { canonical: "/promote" },
-  openGraph: pageOpenGraph({ path: "/promote", title: "Advertise on Zyvibe", description }),
+  openGraph: pageOpenGraph({ path: "/promote", title: "Advertise on Zyvibe: Sponsorship and Featured Listings", description }),
 };
 
 export default function PromotePage() {
@@ -21,7 +21,7 @@ export default function PromotePage() {
     <>
       <JsonLd
         data={graph(
-          webPageSchema({ name: "Advertise on Zyvibe", description, path: "/promote" }),
+          webPageSchema({ name: "Advertise on Zyvibe: Sponsorship and Featured Listings", description, path: "/promote" }),
           breadcrumbSchema([
             { name: "Home", path: "/" },
             { name: "Advertise on Zyvibe", path: "/promote" },

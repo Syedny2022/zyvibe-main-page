@@ -8,10 +8,10 @@ const description =
   "Contact Zyvibe about a correction, an outdated workflow, a submission review, or a Builder Showcase placement.";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Contact Zyvibe: Corrections, Submissions and Data Requests",
   description,
   alternates: { canonical: "/contact" },
-  openGraph: pageOpenGraph({ path: "/contact", title: "Contact", description }),
+  openGraph: pageOpenGraph({ path: "/contact", title: "Contact Zyvibe: Corrections, Submissions and Data Requests", description }),
 };
 
 const ROUTES = [

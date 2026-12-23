@@ -11,12 +11,12 @@ const description =
   "How Zyvibe adds, labels, checks, and corrects AI agent use cases — including what each evidence label means and what it does not mean.";
 
 export const metadata: Metadata = {
-  title: "Methodology & Evidence Labels",
+  title: "Methodology and Evidence Labels Behind Zyvibe",
   description,
   alternates: { canonical: "/methodology" },
   openGraph: pageOpenGraph({
     path: "/methodology",
-    title: "Methodology & Evidence Labels",
+    title: "Methodology and Evidence Labels Behind Zyvibe",
     description,
   }),
 };
@@ -29,7 +29,7 @@ export default function MethodologyPage() {
       <JsonLd
         data={graph(
           webPageSchema({
-            name: "Methodology & Evidence Labels",
+            name: "Methodology and Evidence Labels Behind Zyvibe",
             description,
             path: "/methodology",
           }),

@@ -9,10 +9,10 @@ const description =
   "Zyvibe is a four-property ecosystem for solo builders: a use-case directory, an implementation blog, an SEO/GEO software directory, and the founder’s project hub.";
 
 export const metadata: Metadata = {
-  title: "About Zyvibe",
+  title: "About Zyvibe: The AI Agent Use Case Directory",
   description,
   alternates: { canonical: "/about" },
-  openGraph: pageOpenGraph({ path: "/about", title: "About Zyvibe", description }),
+  openGraph: pageOpenGraph({ path: "/about", title: "About Zyvibe: The AI Agent Use Case Directory", description }),
 };
 
 export default function AboutPage() {

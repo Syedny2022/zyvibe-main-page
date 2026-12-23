@@ -25,12 +25,12 @@ export async function generateMetadata({
   const count = filterUseCases({ harness: slug }).length;
   const description = `${harness.description} ${count} source-checked use cases use this harness.`;
   return {
-    title: harness.label,
+    title: `${harness.label} AI Agent Workflows`,
     description: description.slice(0, 158),
     alternates: { canonical: `/harnesses/${harness.slug}` },
     openGraph: pageOpenGraph({
       path: `/harnesses/${harness.slug}`,
-      title: harness.label,
+      title: `${harness.label} AI Agent Workflows`,
       description: description.slice(0, 158),
     }),
   };

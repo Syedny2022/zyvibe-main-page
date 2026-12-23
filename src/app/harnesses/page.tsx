@@ -9,10 +9,10 @@ const description =
   "Compare agent execution harnesses: terminal CLIs, IDE extensions, cloud agents, SDKs, no-code builders, Docker sandboxes, and browser automation libraries.";
 
 export const metadata: Metadata = {
-  title: "Agent & Harness Types",
+  title: "AI Agent Harness Types: Terminal, Cloud and SDK",
   description,
   alternates: { canonical: "/harnesses" },
-  openGraph: pageOpenGraph({ path: "/harnesses", title: "Agent & Harness Types", description }),
+  openGraph: pageOpenGraph({ path: "/harnesses", title: "AI Agent Harness Types: Terminal, Cloud and SDK", description }),
 };
 
 export default function HarnessesPage() {
@@ -22,7 +22,7 @@ export default function HarnessesPage() {
       <JsonLd
         data={graph(
           collectionPageSchema({
-            name: "Agent & Harness Types",
+            name: "AI Agent Harness Types: Terminal, Cloud and SDK",
             description,
             path: "/harnesses",
             items: harnesses.map((harness) => ({

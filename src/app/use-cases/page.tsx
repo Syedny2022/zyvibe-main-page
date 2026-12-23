@@ -17,10 +17,10 @@ const description =
   "Browse every source-checked AI agent use case by goal, agent, and harness. Each record lists requirements, steps, a source link, and known limitations.";
 
 export const metadata: Metadata = {
-  title: "AI Agent Use Cases",
+  title: "Browse AI Agent Use Cases and Workflows",
   description,
   alternates: { canonical: "/use-cases" },
-  openGraph: pageOpenGraph({ path: "/use-cases", title: "AI Agent Use Cases", description }),
+  openGraph: pageOpenGraph({ path: "/use-cases", title: "Browse AI Agent Use Cases and Workflows", description }),
 };
 
 export default async function UseCasesPage() {
@@ -39,7 +39,7 @@ export default async function UseCasesPage() {
       <JsonLd
         data={graph(
           collectionPageSchema({
-            name: "AI Agent Use Cases",
+            name: "Browse AI Agent Use Cases and Workflows",
             description,
             path: "/use-cases",
             items: items.map((item) => ({

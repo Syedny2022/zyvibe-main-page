@@ -1,10 +1,10 @@
 /* ==========================================================================
    ZYVIBE — KANTON DARK SWISS MINIMALIST
-   Warm obsidian canvas, alabaster text, vermilion signal, hairline structure.
+   Warm obsidian canvas, alabaster text, crimson signal, hairline structure.
    ========================================================================== */
 
 :root {
-  --bg-canvas: #111214;
+  --bg-canvas: #111111;
   --bg-row-hover: #16181b;
   --bg-elevated: #141619;
   --bg-header: rgba(17, 18, 20, 0.92);
@@ -14,7 +14,7 @@
   /* AA: 5.07:1 on #111214, 4.71:1 on #181a1e. */
   --text-muted: #82858b;
 
-  --accent-signal: #e05a47;
+  --accent-signal: #E11D48;
   --accent-green: #22c55e;
   --accent-green-glow: rgba(34, 197, 94, 0.45);
   --accent-amber: #d99b38;

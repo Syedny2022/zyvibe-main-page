@@ -1,0 +1,112 @@
+[
+  {
+    "slug": "aider-git-repo-refactoring",
+    "name": "Aider",
+    "pricing": "Open-source code-editing tool; official docs do not list a plan price. Model/provider costs depend on the selected service; local-model costs are setup-specific.",
+    "freeLimits": "No bundled token allowance or fixed hardware minimum is stated. Configure a model provider or local model; providers may have their own free or paid terms.",
+    "bestFor": "Git-based edits with human diff review.",
+    "notFor": "Unsupervised changes without tests or a model budget.",
+    "source": "https://aider.chat/docs/usage.html",
+    "verifiedOn": "2026-12-10",
+    "evidence": "Documentation checked"
+  },
+  {
+    "slug": "openhands-github-issue-resolution",
+    "name": "OpenHands",
+    "pricing": "Open Source: free self-hosting/BYOK. Teams: $500/month for 10 users; extra seats $50/month.",
+    "freeLimits": "Open Source: self-hosted, single-user/shared identity. Teams: 5,000 sessions/month and a 30-day trial. Hosting and model billing are not specified on the pricing page.",
+    "bestFor": "Sandboxed repository issue resolution.",
+    "notFor": "Assuming the Open Source plan includes managed hosting or bundled model usage.",
+    "source": "https://www.openhands.dev/pricing",
+    "verifiedOn": "2026-12-10",
+    "evidence": "Documentation checked"
+  },
+  {
+    "slug": "swe-agent-repository-edit-and-test",
+    "name": "SWE-agent",
+    "pricing": "Open-source research agent; official docs do not list a software price or subscription tier.",
+    "freeLimits": "No included provider-inference allowance or token quota is stated. Configure a model provider/API key or local model, and set an explicit cost limit.",
+    "bestFor": "Reproducible repository-edit experiments.",
+    "notFor": "An unattended production maintainer without sandboxing and review.",
+    "source": "https://swe-agent.com/latest/installation/keys/",
+    "verifiedOn": "2026-12-10",
+    "evidence": "Documentation checked"
+  },
+  {
+    "slug": "claude-code-spec-driven-development",
+    "name": "Claude Code",
+    "pricing": "US list: Pro $20/month or $200 billed upfront yearly; Max $100/month; Ultra $200/month. Regional pricing/tax varies. Console API is separate; Max/Ultra list $100/$200 monthly API credits.",
+    "freeLimits": "Claude Code is not included on Free. It shares subscription usage limits with Claude chat; usage is capped, not unlimited.",
+    "bestFor": "Interactive terminal development and reviewed branch changes.",
+    "notFor": "A fixed unlimited-token budget or unreviewed deployments.",
+    "source": "https://claude.com/pricing",
+    "verifiedOn": "2026-12-10",
+    "evidence": "Documentation checked"
+  },
+  {
+    "slug": "cline-vscode-autonomous-coding",
+    "name": "Cline",
+    "pricing": "Free individual client; inference is billed by the selected provider or Cline credits. Optional ClinePass is $9.99/month; Enterprise is custom.",
+    "freeLimits": "Free-model promotions can have limited quotas. ClinePass uses rolling 5-hour, weekly and monthly limits; no unlimited inference allowance is stated.",
+    "bestFor": "Editor-based coding with step approval.",
+    "notFor": "Unbounded inference within a flat monthly fee or unattended production access.",
+    "source": "https://cline.bot/pricing",
+    "verifiedOn": "2026-12-10",
+    "evidence": "Documentation checked"
+  },
+  {
+    "slug": "autogen-multi-agent-api-integration",
+    "name": "AutoGen",
+    "pricing": "Archived open-source framework; official docs do not state a framework subscription price or managed inference plan.",
+    "freeLimits": "No bundled inference allowance is stated. Microsoft says AutoGen is archived and unmaintained, with no bug/security fixes or support, and advises starting with Agent Framework.",
+    "bestFor": "Studying or migrating existing AutoGen experiments.",
+    "notFor": "New production systems: Microsoft advises against production use and recommends Agent Framework.",
+    "source": "https://microsoft.github.io/autogen/stable/",
+    "verifiedOn": "2026-12-10",
+    "evidence": "Documentation checked"
+  },
+  {
+    "slug": "crewai-content-creator-flow",
+    "name": "CrewAI",
+    "pricing": "Hosted Basic: free. Enterprise: custom quote.",
+    "freeLimits": "Basic includes 50 workflow executions/month. The official pricing page does not state an included model-token allowance.",
+    "bestFor": "Role-based, multi-step workflows with bounded runs.",
+    "notFor": "Unlimited hosted production execution on the free plan.",
+    "source": "https://crewai.com/pricing",
+    "verifiedOn": "2026-12-10",
+    "evidence": "Documentation checked"
+  },
+  {
+    "slug": "langgraph-customer-service-branching",
+    "name": "LangGraph",
+    "pricing": "LangGraph is the framework; LangSmith is separately priced: Developer $0/seat/month, Plus $39/seat/month, Enterprise custom.",
+    "freeLimits": "LangSmith Developer: 1 seat and up to 5,000 base traces/month; Plus: 10,000 traces/month. These are observability limits, not LLM tokens or LangGraph execution quotas.",
+    "bestFor": "Stateful branching and resumable workflows.",
+    "notFor": "Treating observability pricing as the total model and hosting bill.",
+    "source": "https://www.langchain.com/pricing",
+    "verifiedOn": "2026-12-10",
+    "evidence": "Documentation checked"
+  },
+  {
+    "slug": "n8n-ai-agent-workflow-automation",
+    "name": "n8n",
+    "pricing": "Pricing page lists annual-billing prices: Starter €20/month; Pro €50/month; self-hosted Business €667/month; Enterprise custom. Monthly billing is also offered; terms vary by plan.",
+    "freeLimits": "Cloud trial: 1,000 executions and 5 concurrent. Starter: 2,500/month and 5 concurrent. Pro: 10,000/month and 20 or 50 concurrency by plan size. Business: 40,000/month; concurrency not stated. Enterprise: 200+ concurrent. Self-hosted Community Edition is available.",
+    "bestFor": "Integration-heavy workflows with execution-based budgeting.",
+    "notFor": "Assuming every external model/API is included in the execution price.",
+    "source": "https://n8n.io/pricing/",
+    "verifiedOn": "2026-12-10",
+    "evidence": "Documentation checked"
+  },
+  {
+    "slug": "browser-use-deterministic-web-automation",
+    "name": "Browser Use",
+    "pricing": "Open-source harness: free. Cloud browser: $0.06/browser-hour (minute billing, 1-minute minimum); home-IP proxy $5/GB, proxy-off traffic $0.20/GB. Model usage is separate.",
+    "freeLimits": "Eligible Google, GitHub or Microsoft sign-ups receive a one-time $1 credit. No subscription is required; pay-as-you-go starts at $0. Email/password credit eligibility is not stated.",
+    "bestFor": "Browser workflows where DOM/API integrations are unavailable.",
+    "notFor": "Guaranteed deterministic outcomes or bypassing authentication/consent.",
+    "source": "https://browser-use.com/pricing",
+    "verifiedOn": "2026-12-10",
+    "evidence": "Documentation checked"
+  }
+]

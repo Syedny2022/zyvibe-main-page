@@ -10,12 +10,12 @@ const description =
   "Browse AI agent use cases by agent, framework, or execution harness — terminal CLIs, IDE extensions, cloud agents, SDKs, no-code builders, and sandboxes.";
 
 export const metadata: Metadata = {
-  title: "Browse by Agent or Harness",
+  title: "Browse AI Agent Use Cases by Agent or Harness",
   description,
   alternates: { canonical: "/agents" },
   openGraph: pageOpenGraph({
     path: "/agents",
-    title: "Browse by Agent or Harness",
+    title: "Browse AI Agent Use Cases by Agent or Harness",
     description,
   }),
 };
@@ -30,7 +30,7 @@ export default function AgentsPage() {
       <JsonLd
         data={graph(
           collectionPageSchema({
-            name: "Browse by Agent or Harness",
+            name: "Browse AI Agent Use Cases by Agent or Harness",
             description,
             path: "/agents",
             items: agents.map((agent) => ({

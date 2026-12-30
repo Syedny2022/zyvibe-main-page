@@ -12,10 +12,10 @@ const description =
   "The Zyvibe Builder Showcase: clearly labeled commercial placements for builder projects. Every item carries an Advertisement label beside it.";
 
 export const metadata: Metadata = {
-  title: "Builder Showcase",
+  title: "Builder Showcase: Solo Builders Shipping AI Agent Workflows",
   description,
   alternates: { canonical: "/showcase" },
-  openGraph: pageOpenGraph({ path: "/showcase", title: "Builder Showcase", description }),
+  openGraph: pageOpenGraph({ path: "/showcase", title: "Builder Showcase: Solo Builders Shipping AI Agent Workflows", description }),
 };
 
 // Revalidated so an activated paid placement appears without a redeploy.
@@ -28,7 +28,7 @@ export default async function ShowcasePage() {
       <JsonLd
         data={graph(
           collectionPageSchema({
-            name: "Builder Showcase",
+            name: "Builder Showcase: Solo Builders Shipping AI Agent Workflows",
             description,
             path: "/showcase",
             items: items.map((item) => ({ name: item.name, url: item.projectUrl })),

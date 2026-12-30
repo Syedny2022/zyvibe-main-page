@@ -9,12 +9,12 @@ const description =
   "Browse AI agent use cases by the goal they accomplish: code automation, testing, orchestration, browser work, research, and content operations.";
 
 export const metadata: Metadata = {
-  title: "Browse Use Cases by Goal",
+  title: "Browse AI Agent Use Cases by Goal",
   description,
   alternates: { canonical: "/goals" },
   openGraph: pageOpenGraph({
     path: "/goals",
-    title: "Browse Use Cases by Goal",
+    title: "Browse AI Agent Use Cases by Goal",
     description,
   }),
 };
@@ -26,7 +26,7 @@ export default function GoalsPage() {
       <JsonLd
         data={graph(
           collectionPageSchema({
-            name: "Browse Use Cases by Goal",
+            name: "Browse AI Agent Use Cases by Goal",
             description,
             path: "/goals",
             items: goals.map((goal) => ({

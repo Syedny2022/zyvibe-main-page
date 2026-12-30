@@ -8,10 +8,10 @@ const description =
   "What Zyvibe collects, why, which processors are involved, and how to unsubscribe or request deletion.";
 
 export const metadata: Metadata = {
-  title: "Privacy Notice",
+  title: "Privacy Notice: What Zyvibe Collects and Stores",
   description,
   alternates: { canonical: "/privacy" },
-  openGraph: pageOpenGraph({ path: "/privacy", title: "Privacy Notice", description }),
+  openGraph: pageOpenGraph({ path: "/privacy", title: "Privacy Notice: What Zyvibe Collects and Stores", description }),
 };
 
 export default function PrivacyPage() {
@@ -19,7 +19,7 @@ export default function PrivacyPage() {
     <>
       <JsonLd
         data={graph(
-          webPageSchema({ name: "Privacy Notice", description, path: "/privacy" }),
+          webPageSchema({ name: "Privacy Notice: What Zyvibe Collects and Stores", description, path: "/privacy" }),
           breadcrumbSchema([
             { name: "Home", path: "/" },
             { name: "Privacy Notice", path: "/privacy" },

@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { ECOSYSTEM } from "@/lib/site";
 
 type NavItem = { label: string; href: string };
 
@@ -14,10 +13,8 @@ type NavItem = { label: string; href: string };
  */
 export function MobileMenu({
   primary,
-  secondary,
 }: {
   primary: readonly NavItem[];
-  secondary: readonly NavItem[];
 }) {
   const ref = useRef<HTMLDetailsElement>(null);
   const pathname = usePathname();
@@ -49,19 +46,7 @@ export function MobileMenu({
             {item.label}
           </Link>
         ))}
-        <p className="label-caps">Ecosystem</p>
-        {ECOSYSTEM.map((item) => (
-          <a key={item.href} href={item.href} rel="noopener">
-            {item.label} · {item.domain}
-          </a>
-        ))}
-        <p className="label-caps">Zyvibe</p>
-        {secondary.map((item) => (
-          <Link key={item.href} href={item.href}>
-            {item.label}
-          </Link>
-        ))}
-      </div>
+        </div>
     </details>
   );
 }

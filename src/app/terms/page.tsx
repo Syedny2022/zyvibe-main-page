@@ -8,10 +8,10 @@ const description =
   "Terms for using the Zyvibe directory, submitting a use case, and purchasing a Builder Showcase placement.";
 
 export const metadata: Metadata = {
-  title: "Terms of Use",
+  title: "Terms of Use for the Zyvibe AI Agent Use Case Directory",
   description,
   alternates: { canonical: "/terms" },
-  openGraph: pageOpenGraph({ path: "/terms", title: "Terms of Use", description }),
+  openGraph: pageOpenGraph({ path: "/terms", title: "Terms of Use for the Zyvibe AI Agent Use Case Directory", description }),
 };
 
 export default function TermsPage() {
@@ -19,7 +19,7 @@ export default function TermsPage() {
     <>
       <JsonLd
         data={graph(
-          webPageSchema({ name: "Terms of Use", description, path: "/terms" }),
+          webPageSchema({ name: "Terms of Use for the Zyvibe AI Agent Use Case Directory", description, path: "/terms" }),
           breadcrumbSchema([
             { name: "Home", path: "/" },
             { name: "Terms of Use", path: "/terms" },
@@ -121,7 +121,7 @@ export default function TermsPage() {
             <p>
               Records and placements link to third-party sites. Those sites have their own terms and
               privacy practices. Zyvibe is not responsible for their content, availability, pricing,
-              or conduct, including the conduct of any specialist listed on a sister property.
+              or conduct, including the conduct of any third-party tool, service, or linked website.
             </p>
 
             <h2>7. Newsletter</h2>

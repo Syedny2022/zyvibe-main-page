@@ -8,7 +8,7 @@ export function SponsorSlot() {
       <AdLabel />
       <div className="showcase-body">
         <p className="showcase-kicker mono">Open placement</p>
-        <h3 className="showcase-title">Your listing could go here</h3>
+        <h3 className="showcase-title">Feature your AI workflow</h3>
         <p className="showcase-tagline">
           Reserve a Builder Showcase placement to feature your AI agent tool, harness, or workflow
           resource alongside source-checked directory entries.

@@ -24,12 +24,12 @@ export async function generateMetadata({
   if (!agent) return { title: "Agent not found" };
   const description = `${agent.count} source-checked AI agent use cases documented for ${agent.name}, covering ${agent.goalLabels.join(", ").toLowerCase()}.`;
   return {
-    title: `${agent.name} Use Cases`,
+    title: `${agent.name} AI Agent Use Cases and Workflows`,
     description: description.slice(0, 158),
     alternates: { canonical: `/agents/${agent.slug}` },
     openGraph: pageOpenGraph({
       path: `/agents/${agent.slug}`,
-      title: `${agent.name} Use Cases`,
+      title: `${agent.name} AI Agent Use Cases and Workflows`,
       description: description.slice(0, 158),
     }),
   };
@@ -48,7 +48,7 @@ export default async function AgentPage({ params }: { params: Promise<Params> })
       <JsonLd
         data={graph(
           collectionPageSchema({
-            name: `${agent.name} Use Cases`,
+            name: `${agent.name} AI Agent Use Cases and Workflows`,
             description: `Source-checked AI agent use cases documented for ${agent.name}.`,
             path: `/agents/${agent.slug}`,
             items: items.map((item) => ({

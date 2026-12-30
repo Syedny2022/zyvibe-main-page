@@ -1,0 +1,43 @@
+{
+  "slug": "agentability-daily-public-web-field-test",
+  "title": "Run a Daily Read-Only Public-Web Research Test",
+  "oneLiner": "Agentability's AI producer creates ten current public-web errands, then a separate agent attempts them with plain HTTP GETs and publishes every trace, including bot walls and failures.",
+  "goal": "research-and-data-synthesis",
+  "agent": "agentability-field-test",
+  "agentName": "Agentability Field Test",
+  "harness": "cloud-agent",
+  "role": "Teams testing whether an agent can answer current public-web questions under browserless, read-only constraints",
+  "evidence": "Documented",
+  "evidenceDetail": "The public field-test transcript shows a Dec 8, 2026 episode with ten generated tasks and page-by-page GET traces; the project's GitHub README describes the daily producer/agent system, limits, and publication process. Agentability publishes its own traces, so this is implementation evidence rather than an independent accuracy audit.",
+  "addedOn": "2026-12-10",
+  "order": 85,
+  "whatItDoes": [
+    "A producer reads the day's search trends and news and turns them into ten current information errands.",
+    "A separate agent attempts each task through plain HTTP GET requests, without JavaScript, logins, forms, or human intervention.",
+    "The workflow publishes verbatim page-by-page transcripts, including source attempts, bot blocks, and give-ups; a Dec 8 episode reports five of ten tasks finished."
+  ],
+  "requirements": [
+    "The Agentability source repository and its scheduled GitHub Actions field-test workflow",
+    "The documented DEEPSEEK_API_KEY for running the field-test workflow",
+    "Public web pages accessible through plain HTTP GET requests; no browser state or interactive logins"
+  ],
+  "steps": [
+    "Run the producer to inspect current trends and news and generate ten tasks while avoiding recent topics.",
+    "Give each task to the read-only agent with a limit of at most 14 page visits per task.",
+    "Record each request and result without retries, editing, or cherry-picking failures.",
+    "Publish the raw episode transcript and summary for inspection."
+  ],
+  "configSnippet": "Current trends/news → 10 research errands → read-only HTTP GET agent (≤14 page visits/task) → raw wins/failures transcript",
+  "configLabel": "Agentability field-test run pattern",
+  "limitations": [
+    "The Dec 8 episode reports five of ten errands completed and five bot walls; this is a project-reported run, not a general success-rate benchmark.",
+    "The GET-only setup cannot interact with JavaScript-heavy pages, sign in, submit forms, or ask a human to help.",
+    "Transcripts are published by the project and were not independently audited for factual accuracy; verify important claims against primary sources."
+  ],
+  "source": {
+    "title": "Agentability Field Test — Episode of December 8, 2026",
+    "url": "https://agentability.org/fieldtest/2026-12-08/",
+    "platform": "Agentability public field-test transcript",
+    "checkedOn": "2026-12-10"
+  }
+}

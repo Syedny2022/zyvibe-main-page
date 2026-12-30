@@ -11,10 +11,10 @@ const description =
   "Submit a real AI agent use case to the Zyvibe directory. Every submission is reviewed against the source before anything is published.";
 
 export const metadata: Metadata = {
-  title: "Submit a Use Case",
+  title: "Submit an AI Agent Use Case to the Zyvibe Directory",
   description,
   alternates: { canonical: "/submit" },
-  openGraph: pageOpenGraph({ path: "/submit", title: "Submit a Use Case", description }),
+  openGraph: pageOpenGraph({ path: "/submit", title: "Submit an AI Agent Use Case to the Zyvibe Directory", description }),
 };
 
 export default function SubmitPage() {
@@ -28,7 +28,7 @@ export default function SubmitPage() {
     <>
       <JsonLd
         data={graph(
-          webPageSchema({ name: "Submit a Use Case", description, path: "/submit" }),
+          webPageSchema({ name: "Submit an AI Agent Use Case to the Zyvibe Directory", description, path: "/submit" }),
           breadcrumbSchema([
             { name: "Home", path: "/" },
             { name: "Submit a Use Case", path: "/submit" },

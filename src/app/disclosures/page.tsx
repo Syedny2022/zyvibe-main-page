@@ -9,10 +9,10 @@ const description =
   "How Zyvibe labels paid placements, sponsored digest blocks, and affiliate relationships, and what an Advertisement label does not mean.";
 
 export const metadata: Metadata = {
-  title: "Disclosures",
+  title: "Disclosures: How Zyvibe Sources and Verifies Content",
   description,
   alternates: { canonical: "/disclosures" },
-  openGraph: pageOpenGraph({ path: "/disclosures", title: "Disclosures", description }),
+  openGraph: pageOpenGraph({ path: "/disclosures", title: "Disclosures: How Zyvibe Sources and Verifies Content", description }),
 };
 
 export default function DisclosuresPage() {
@@ -20,7 +20,7 @@ export default function DisclosuresPage() {
     <>
       <JsonLd
         data={graph(
-          webPageSchema({ name: "Disclosures", description, path: "/disclosures" }),
+          webPageSchema({ name: "Disclosures: How Zyvibe Sources and Verifies Content", description, path: "/disclosures" }),
           breadcrumbSchema([
             { name: "Home", path: "/" },
             { name: "Disclosures", path: "/disclosures" },

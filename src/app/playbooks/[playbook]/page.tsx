@@ -105,6 +105,23 @@ export default async function PlaybookPage({ params }: { params: Promise<Params>
                   <li key={item}>{item}</li>
                 ))}
               </ul>
+
+              <h2>Questions About This Playbook</h2>
+              <section>
+                <h3>Who is this playbook for?</h3>
+                <p>{playbook.audience}</p>
+              </section>
+              <section>
+                <h3>What does it help me do?</h3>
+                <p>{playbook.oneLiner}</p>
+              </section>
+              <section>
+                <h3>Which workflows are linked?</h3>
+                <p>
+                  This playbook links to {linked.length} use cases listed below, each with its own
+                  source link.
+                </p>
+              </section>
             </div>
 
             <aside className="detail-aside">

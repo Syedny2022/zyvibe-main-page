@@ -65,7 +65,7 @@ assert.ok(readSchemas(playbook).some((schema) => schema['@type'] === 'Breadcrumb
 const allHtml = htmlFiles('.next/server/app');
 for (const file of allHtml) {
   if (file.replaceAll('\\', '/') === '.next/server/app/index.html') continue;
-  const isNewCompareGuide = /\\compare\\(agent-harnesses|browser-workflows|solo-builder-stacks)\.html$/.test(file);
+  const isNewCompareGuide = /[\\/]compare[\\/](agent-harnesses|browser-workflows|solo-builder-stacks)\.html$/.test(file);
   if (!isNewCompareGuide) assert.ok(!readSchemas(fs.readFileSync(file, 'utf8')).some((schema) => schema['@type'] === 'FAQPage'), `${file} must not have FAQPage schema`);
 }
 

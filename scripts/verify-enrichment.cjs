@@ -51,15 +51,15 @@ assert.ok(comparison.includes('<h2>Questions about agent costs</h2>'), 'comparis
 
 const workflow = fs.readFileSync('.next/server/app/use-cases/aider-git-repo-refactoring.html', 'utf8');
 assert.ok(workflow.includes('<h2>Questions About This Workflow</h2>'));
-assert.ok(workflow.includes('<link rel="canonical" href="https://zyvibe.com/use-cases/aider-git-repo-refactoring"/>'));
+assert.ok(workflow.includes('<link rel="canonical" href="https://zyvibe.com/use-cases/aider-git-repo-refactoring/"/>'));
 assert.ok(readSchemas(workflow).some((schema) => schema['@type'] === 'BreadcrumbList'));
-const relatedLinks = new Set([...workflow.matchAll(/href="(?:https:\/\/zyvibe\.com)?\/use-cases\/([^"/]+)"/g)].map((match) => match[1]));
+const relatedLinks = new Set([...workflow.matchAll(/href="(?:https:\/\/zyvibe\.com)?\/use-cases\/([^"/]+)\/?"/g)].map((match) => match[1]));
 relatedLinks.delete('aider-git-repo-refactoring');
 assert.ok(relatedLinks.size >= 3, 'workflow page includes at least three related workflow links');
 
 const playbook = fs.readFileSync('.next/server/app/playbooks/keep-agent-memory-across-sessions.html', 'utf8');
 assert.ok(playbook.includes('<h2>Questions About This Playbook</h2>'));
-assert.ok(playbook.includes('<link rel="canonical" href="https://zyvibe.com/playbooks/keep-agent-memory-across-sessions"/>'));
+assert.ok(playbook.includes('<link rel="canonical" href="https://zyvibe.com/playbooks/keep-agent-memory-across-sessions/"/>'));
 assert.ok(readSchemas(playbook).some((schema) => schema['@type'] === 'BreadcrumbList'));
 
 const allHtml = htmlFiles('.next/server/app');
@@ -79,14 +79,15 @@ assert.ok(urls.includes('https://zyvibe.com/agents/aider'));
 assert.ok(urls.includes('https://zyvibe.com/harnesses/terminal-cli'));
 assert.ok(urls.includes('https://zyvibe.com/playbooks/keep-agent-memory-across-sessions'));
 assert.ok(!sitemap.includes('manual-tests'));
-for (const route of ['/ai-info', '/compare', '/compare/agent-harnesses', '/compare/browser-workflows', '/compare/solo-builder-stacks']) {
+for (const route of ['/ai-info/', '/compare/', '/compare/agent-harnesses/', '/compare/browser-workflows/', '/compare/solo-builder-stacks/']) {
   const entry = sitemap.slice(sitemap.indexOf(`<loc>https://zyvibe.com${route}</loc>`));
   assert.ok(entry.includes('2026-12-30'), `${route} has the required Last Verified date`);
 }
 assert.equal(new Set(urls).size, urls.length, 'sitemap URLs are unique');
 for (const url of urls) {
   const route = new URL(url).pathname;
-  const htmlPath = route === '/' ? '.next/server/app/index.html' : `.next/server/app${route}.html`;
+  const normalizedRoute = route.endsWith('/') && route !== '/' ? route.slice(0, -1) : route;
+  const htmlPath = normalizedRoute === '/' ? '.next/server/app/index.html' : `.next/server/app${normalizedRoute}.html`;
   assert.ok(fs.existsSync(htmlPath), `sitemap URL must resolve to a built page: ${url}`);
 }
 

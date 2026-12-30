@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  trailingSlash: true,
   productionBrowserSourceMaps: false,
   // Cloudflare Pages bundles edge routes. The legacy persistence helpers use
   // Node built-ins only when running on a Node server; mark those imports as

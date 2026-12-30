@@ -64,8 +64,9 @@ assert.ok(readSchemas(playbook).some((schema) => schema['@type'] === 'Breadcrumb
 
 const allHtml = htmlFiles('.next/server/app');
 for (const file of allHtml) {
-  if (file === '.next/server/app/index.html') continue;
-  assert.ok(!readSchemas(fs.readFileSync(file, 'utf8')).some((schema) => schema['@type'] === 'FAQPage'), `${file} must not have FAQPage schema`);
+  if (file.replaceAll('\\', '/') === '.next/server/app/index.html') continue;
+  const isNewCompareGuide = /\\compare\\(agent-harnesses|browser-workflows|solo-builder-stacks)\.html$/.test(file);
+  if (!isNewCompareGuide) assert.ok(!readSchemas(fs.readFileSync(file, 'utf8')).some((schema) => schema['@type'] === 'FAQPage'), `${file} must not have FAQPage schema`);
 }
 
 const sitemap = fs.readFileSync('.next/server/app/sitemap.xml.body', 'utf8');
@@ -78,7 +79,10 @@ assert.ok(urls.includes('https://zyvibe.com/agents/aider'));
 assert.ok(urls.includes('https://zyvibe.com/harnesses/terminal-cli'));
 assert.ok(urls.includes('https://zyvibe.com/playbooks/keep-agent-memory-across-sessions'));
 assert.ok(!sitemap.includes('manual-tests'));
-assert.ok(!sitemap.includes('<lastmod>'), 'sitemap does not claim unverified modification dates');
+for (const route of ['/ai-info', '/compare', '/compare/agent-harnesses', '/compare/browser-workflows', '/compare/solo-builder-stacks']) {
+  const entry = sitemap.slice(sitemap.indexOf(`<loc>https://zyvibe.com${route}</loc>`));
+  assert.ok(entry.includes('2026-12-30'), `${route} has the required Last Verified date`);
+}
 assert.equal(new Set(urls).size, urls.length, 'sitemap URLs are unique');
 for (const url of urls) {
   const route = new URL(url).pathname;

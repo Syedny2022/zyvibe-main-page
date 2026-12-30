@@ -11,6 +11,7 @@ const EXPLORE = [
 ];
 
 const TRUST = [
+  { label: "AI Info", href: "/ai-info/" },
   { label: "Methodology & Evidence Labels", href: "/methodology" },
   { label: "Submission Guidelines", href: "/submit" },
   { label: "Report an Outdated Workflow", href: "/contact" },

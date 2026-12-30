@@ -19,9 +19,9 @@ export function GET() {
   const playbooks = getPlaybooks();
 
   const lines: string[] = [
-    "# Zyvibe",
+    "# Zyvibe — AI Agent Use Cases & Workflows",
     "",
-    `> ${SITE.description}`,
+    `> Zyvibe is a source-backed AI agent use-case and workflow directory founded by Syed Moh. Directory access is free; paid offerings are kept separate and clearly labeled.`,
     "",
     `Zyvibe is a directory of real AI-agent use cases published at ${SITE.url}. Each record names the agent or harness, the requirements, the documented steps, the command or prompt pattern, the stated limitations, and a public source URL with the date it was checked. Records carry an evidence label. Zyvibe has not reproduced the listed workflows unless a record says "Reproduced by Zyvibe". Paid placements in the Builder Showcase are labeled Advertisement and are separate from editorial records.`,
     "",
@@ -44,6 +44,12 @@ export function GET() {
     `- [Disclosures](${SITE.url}/disclosures): FTC commercial labeling.`,
     `- [Submit a use case](${SITE.url}/submit): Reviewed manually; nothing is auto-published.`,
     `- [Advertise](${SITE.url}/promote): Self-serve labeled placements via Stripe.`,
+    "",
+    "## Key navigation",
+    "",
+    `- [AI Assistant & Crawler Fact Sheet](${SITE.url}/ai-info/): Verified facts for AI assistants and crawlers.`,
+    `- [Comparison & Workflow Guides](${SITE.url}/compare/): Answer-first guides grounded in the existing catalog.`,
+    `- [Full XML Sitemap](${SITE.url}/sitemap.xml): All indexable routes.`,
     "",
     "## Goals",
     "",

@@ -8,7 +8,7 @@ import {
 } from "@/lib/content";
 import { SITE } from "@/lib/site";
 
-const LAST_CHECK = new Date("2026-11-21T00:00:00Z");
+const LAST_CHECK = new Date("2026-12-30T00:00:00Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
@@ -27,6 +27,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/privacy",
     "/terms",
     "/disclosures",
+    "/ai-info",
+    "/compare",
+    "/compare/agent-harnesses",
+    "/compare/browser-workflows",
+    "/compare/solo-builder-stacks",
   ].map((path) => ({
     url: `${SITE.url}${path}`,
     lastModified: LAST_CHECK,

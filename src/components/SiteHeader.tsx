@@ -15,8 +15,8 @@ export function SiteHeader({ searchIndex }: { searchIndex: SearchEntry[] }) {
             src="/brand/zyvibe-wordmark.svg"
             alt="Zyvibe"
             aria-label="Zyvibe"
-            width={79}
-            height={22}
+            width={112}
+            height={32}
           />
         </Link>
 

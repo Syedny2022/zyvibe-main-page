@@ -72,12 +72,12 @@ for (const file of allHtml) {
 const sitemap = fs.readFileSync('.next/server/app/sitemap.xml.body', 'utf8');
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
 assert.ok(urls.length > 100, 'sitemap contains directory, category, comparison, workflow, and playbook URLs');
-assert.ok(urls.includes('https://zyvibe.com/compare-harnesses'));
-assert.ok(urls.includes('https://zyvibe.com/use-cases/aider-git-repo-refactoring'));
-assert.ok(urls.includes('https://zyvibe.com/goals/code-and-repo-automation'));
-assert.ok(urls.includes('https://zyvibe.com/agents/aider'));
-assert.ok(urls.includes('https://zyvibe.com/harnesses/terminal-cli'));
-assert.ok(urls.includes('https://zyvibe.com/playbooks/keep-agent-memory-across-sessions'));
+assert.ok(urls.includes('https://zyvibe.com/compare-harnesses/'));
+assert.ok(urls.includes('https://zyvibe.com/use-cases/aider-git-repo-refactoring/'));
+assert.ok(urls.includes('https://zyvibe.com/goals/code-and-repo-automation/'));
+assert.ok(urls.includes('https://zyvibe.com/agents/aider/'));
+assert.ok(urls.includes('https://zyvibe.com/harnesses/terminal-cli/'));
+assert.ok(urls.includes('https://zyvibe.com/playbooks/keep-agent-memory-across-sessions/'));
 assert.ok(!sitemap.includes('manual-tests'));
 for (const route of ['/ai-info/', '/compare/', '/compare/agent-harnesses/', '/compare/browser-workflows/', '/compare/solo-builder-stacks/']) {
   const entry = sitemap.slice(sitemap.indexOf(`<loc>https://zyvibe.com${route}</loc>`));

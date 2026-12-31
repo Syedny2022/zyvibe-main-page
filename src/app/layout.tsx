@@ -109,7 +109,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 function gtag(){dataLayer.push(arguments);}
 window.gtag = gtag;
 gtag('js', new Date());
-gtag('config', '${tagId}', { linker: { domains: [${linkerDomains}] } });`}
+gtag('config', '${tagId}', { linker: { domains: [${linkerDomains}] } });
+document.addEventListener('click', function (event) {
+  var target = event.target && event.target.closest ? event.target.closest('a') : null;
+  if (!target || !target.href || typeof gtag !== 'function') return;
+  var href = target.href;
+  var text = (target.textContent || '').trim().slice(0, 100);
+  if (href.indexOf('buy.stripe.com') === 0) {
+    gtag('event', 'checkout_click', { link_url: href, link_text: text });
+  } else if (/^https?:/.test(href) && target.origin !== window.location.origin) {
+    gtag('event', 'directory_clickout', { link_url: href, link_text: text });
+  }
+});`}
         </Script>
       </body>
     </html>
